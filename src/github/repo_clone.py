@@ -16,6 +16,7 @@ Design notes:
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -78,66 +79,159 @@ def clone_repository(owner: str, repo: str, clone_url: str, base_dir: Path) -> P
         RepositoryCloneError: if git is missing, clone fails, or
             post-condition is violated (git reports success but folder missing).
     """
-    _check_git_available()
+    # Retain the original public API. Callers that need freshness/provenance
+    # should use prepare_repository below.
+    info = prepare_repository(owner, repo, clone_url, base_dir, branch=None)
+    return info["path"]
 
+
+def _isolated_git_env(hooks_dir: Path) -> dict[str, str]:
+    """Drop inherited Git overrides and disable system/global config and hooks."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update({
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_CONFIG_COUNT": "7",
+        "GIT_CONFIG_KEY_0": "core.hooksPath",
+        "GIT_CONFIG_VALUE_0": str(hooks_dir),
+        "GIT_CONFIG_KEY_1": "core.fsmonitor",
+        "GIT_CONFIG_VALUE_1": "false",
+        "GIT_CONFIG_KEY_2": "credential.helper",
+        "GIT_CONFIG_VALUE_2": "",
+        "GIT_CONFIG_KEY_3": "protocol.allow",
+        "GIT_CONFIG_VALUE_3": "never",
+        "GIT_CONFIG_KEY_4": "protocol.https.allow",
+        "GIT_CONFIG_VALUE_4": "always",
+        "GIT_CONFIG_KEY_5": "protocol.file.allow",
+        "GIT_CONFIG_VALUE_5": "never",
+        "GIT_CONFIG_KEY_6": "protocol.ext.allow",
+        "GIT_CONFIG_VALUE_6": "never",
+        "GIT_LFS_SKIP_SMUDGE": "1",
+        "GIT_TERMINAL_PROMPT": "0",
+    })
+    return env
+
+
+def _run_git(args: list[str], *, env: dict[str, str], cwd: Path | None = None) -> subprocess.CompletedProcess:
+    try:
+        result = subprocess.run(
+            ["git", *args], cwd=cwd, env=env, capture_output=True, text=True,
+            timeout=CLONE_TIMEOUT_SECONDS, shell=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RepositoryCloneError(f"Git command timed out: {args[0]}") from exc
+    except OSError as exc:
+        raise RepositoryCloneError(f"Could not execute Git: {exc}") from exc
+    if result.returncode:
+        details = (result.stderr or "").strip()[:500]
+        raise RepositoryCloneError(f"Git command failed ({args[0]}, exit {result.returncode}): {details}")
+    return result
+
+
+def is_safe_repository_file(path: Path, repo_root: Path) -> bool:
+    """Reject symlinks and any file whose resolved path escapes the checkout."""
+    path, repo_root = Path(path), Path(repo_root)
+    try:
+        if path.is_symlink():
+            return False
+        path.resolve(strict=True).relative_to(repo_root.resolve(strict=True))
+        return path.is_file()
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def prepare_repository(
+    owner: str, repo: str, clone_url: str, base_dir: Path, branch: str | None,
+) -> dict:
+    """Fetch the current branch revision safely and return pinned provenance.
+
+    Existing checkouts are reused only when their clean HEAD matches the remote
+    branch SHA. Dirty checkouts are rejected rather than overwritten. No offline
+    fallback is claimed: inability to verify the remote produces an error.
+    """
+    _check_git_available()
     base_dir = Path(base_dir)
     base_dir.mkdir(parents=True, exist_ok=True)
-
+    resolved_base = base_dir.resolve()
     target_dir = base_dir / f"{owner}__{repo}"
-
-    # Reuse if already cloned
-    if (target_dir / ".git").exists():
-        return target_dir
-
-    # Never recursively remove user data. A partial or unrelated target requires
-    # manual cleanup/renaming before a clone can safely proceed.
-    if target_dir.exists():
+    try:
+        target_dir.resolve(strict=False).relative_to(resolved_base)
+    except ValueError as exc:
+        raise RepositoryCloneError("Repository owner/name resolves outside the configured cache directory.") from exc
+    if target_dir.is_symlink():
+        raise RepositoryCloneError("Clone target must not be a symbolic link.")
+    if target_dir.exists() and not (target_dir / ".git").is_dir():
         raise RepositoryCloneError(
             f"Clone target already exists but is not a Git checkout: {target_dir}. "
             "Move it aside or choose another data directory."
         )
 
-    cmd = [
-        "git", "clone",
-        "--depth", "1",
-        "--single-branch",
-        "--quiet",
-        clone_url,
-        str(target_dir),
-    ]
+    # The temporary, empty hook directory is created outside the checkout.
+    # System/global Git configuration is disabled, so configured filters and
+    # fsmonitor commands are not inherited from the user's machine.
+    with tempfile.TemporaryDirectory(prefix=".erroratlas-hooks-", dir=base_dir) as hook_temp:
+        hooks_dir = Path(hook_temp) / "empty-hooks"
+        hooks_dir.mkdir()
+        env = _isolated_git_env(hooks_dir)
+        if not branch:
+            head = _run_git(["ls-remote", "--symref", clone_url, "HEAD"], env=env)
+            branch_ref = next((line.split()[1] for line in head.stdout.splitlines()
+                               if line.startswith("ref:") and line.rstrip().endswith("HEAD")), None)
+            if not branch_ref or not branch_ref.startswith("refs/heads/"):
+                raise RepositoryCloneError("Could not identify the remote default branch.")
+            branch = branch_ref.removeprefix("refs/heads/")
+        ref = f"refs/heads/{branch}"
+        remote_result = _run_git(["ls-remote", "--exit-code", "--heads", clone_url, ref], env=env)
+        remote_sha = next((line.split()[0] for line in remote_result.stdout.splitlines()
+                           if len(line.split()) == 2 and line.split()[1] == ref), None)
+        if not remote_sha or not all(ch in "0123456789abcdefABCDEF" for ch in remote_sha):
+            raise RepositoryCloneError(f"Could not resolve remote branch {branch!r} to a commit SHA.")
 
-    try:
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            timeout=CLONE_TIMEOUT_SECONDS,
-            shell=False,  # CRITICAL: prevents command injection
-        )
-    except subprocess.TimeoutExpired as exc:
-        raise RepositoryCloneError(
-            f"git clone timed out after {CLONE_TIMEOUT_SECONDS}s for {clone_url}."
-        ) from exc
-    except OSError as exc:
-        raise RepositoryCloneError(f"Could not execute git: {exc}") from exc
+        cache_status = "cloned"
+        if not target_dir.exists():
+            _run_git([
+                "clone", "--depth", "1", "--single-branch", "--branch", branch,
+                "--no-checkout", "--quiet", clone_url, str(target_dir),
+            ], env=env)
+            if not target_dir.is_dir() or not (target_dir / ".git").is_dir():
+                raise RepositoryCloneError("Git clone completed without creating a valid checkout.")
+        else:
+            local_result = _run_git(["rev-parse", "--verify", "HEAD^{commit}"], env=env, cwd=target_dir)
+            local_sha = local_result.stdout.strip()
+            status = _run_git(["status", "--porcelain", "--untracked-files=all"], env=env, cwd=target_dir)
+            if status.stdout.strip():
+                raise RepositoryCloneError(
+                    "Cached checkout contains local changes or untracked files; refusing to analyze or overwrite it."
+                )
+            if local_sha == remote_sha:
+                cache_status = "reused"
+                actual = local_sha
+            else:
+                cache_status = "refreshed"
+                actual = None
 
-    if result.returncode != 0:
-        raise RepositoryCloneError(
-            f"git clone failed (exit {result.returncode}) for {clone_url}. "
-            f"stderr: {result.stderr.strip()[:500]}"
-        )
+        if cache_status != "reused":
+            refspec = f"+{ref}:refs/remotes/origin/{branch}"
+            _run_git(["fetch", "--depth", "1", "origin", refspec], env=env, cwd=target_dir)
+            _run_git(["checkout", "--force", "--detach", remote_sha], env=env, cwd=target_dir)
+            actual = _run_git(["rev-parse", "--verify", "HEAD^{commit}"], env=env, cwd=target_dir).stdout.strip()
 
-    # Post-condition: git reported success, but did it actually create the dir?
-    if not target_dir.exists():
-        raise RepositoryCloneError(
-            f"git clone reported success (exit 0) but target directory "
-            f"does not exist: {target_dir}"
-        )
+        if actual != remote_sha:
+            raise RepositoryCloneError(
+                f"Analyzed checkout SHA {actual!r} does not match verified remote SHA {remote_sha!r}."
+            )
+        tracked = _run_git(
+            ["ls-files", "-z", "--", "*.py", "*.md", "*.rst"], env=env, cwd=target_dir
+        ).stdout.split("\0")
+        tracked_files = sorted(path.replace("\\", "/") for path in tracked if path)
+        return {"path": target_dir, "branch": branch, "commit_sha": actual,
+                "cache_status": cache_status, "tracked_files": tracked_files}
 
-    return target_dir
 
-
-def collect_python_files(repo_root: Path, max_files: int = DEFAULT_MAX_FILES) -> list[Path]:
+def collect_python_files(
+    repo_root: Path, max_files: int = DEFAULT_MAX_FILES,
+    tracked_files: set[str] | list[str] | None = None,
+) -> list[Path]:
     """
     Recursively collect all .py files under repo_root, skipping irrelevant dirs.
 
@@ -156,14 +250,21 @@ def collect_python_files(repo_root: Path, max_files: int = DEFAULT_MAX_FILES) ->
         raise RepositoryCloneError(f"Not a directory: {repo_root}")
 
     py_files: list[Path] = []
+    tracked = set(tracked_files) if tracked_files is not None else None
 
     for current_root, dirs, files in os.walk(repo_root):
         # Prune in-place: mutate dirs so os.walk does not descend into them.
-        dirs[:] = [d for d in dirs if d not in SKIP_DIR_NAMES]
+        dirs[:] = [d for d in dirs if d not in SKIP_DIR_NAMES
+                   and not (Path(current_root) / d).is_symlink()]
 
         for filename in files:
             if filename.endswith(".py"):
-                py_files.append(Path(current_root) / filename)
+                path = Path(current_root) / filename
+                if tracked is not None and path.relative_to(repo_root).as_posix() not in tracked:
+                    continue
+                if not is_safe_repository_file(path, repo_root):
+                    continue
+                py_files.append(path)
                 if len(py_files) > max_files:
                     raise RepositoryCloneError(
                         f"Repository has more than {max_files} Python files. "

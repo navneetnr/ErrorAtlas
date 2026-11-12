@@ -175,6 +175,7 @@ def classify_exception(agg: dict, corpus: dict) -> dict:
         "occurrences": agg.get("occurrences", 0),
         "files": agg.get("files", []),
         "functions": agg.get("functions", []),
+        "locations": agg.get("locations", []),
         "messages": agg.get("messages", []),
         "source_evidence": agg.get("source_evidence", []),
         "evidence": evidence,

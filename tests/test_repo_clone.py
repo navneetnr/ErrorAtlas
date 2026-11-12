@@ -6,6 +6,7 @@ Unit tests for src.github.repo_clone.
 """
 
 from pathlib import Path
+import subprocess
 from unittest.mock import patch, MagicMock
 
 import pytest
@@ -17,58 +18,84 @@ from src.github.repo_clone import (
 )
 
 
-def _fake_git_clone_creates_dir(cmd, **kwargs):
-    target = Path(cmd[-1])
-    target.mkdir(parents=True, exist_ok=True)
-    (target / ".git").mkdir()
-    return MagicMock(returncode=0, stderr="", stdout="")
+_SHA = "a" * 40
+
+
+def _fake_git_runner(*, create_checkout=True, fail_clone=False):
+    checked_out = {"value": False}
+
+    def run(args, env, cwd=None):
+        if args[:2] == ["ls-remote", "--symref"]:
+            out = "ref: refs/heads/main\tHEAD\n" + f"{_SHA}\tHEAD\n"
+            return subprocess.CompletedProcess(args, 0, out, "")
+        if args[0] == "ls-remote":
+            return subprocess.CompletedProcess(args, 0, f"{_SHA}\trefs/heads/main\n", "")
+        if args[0] == "clone":
+            if fail_clone:
+                raise RepositoryCloneError("mock clone failure")
+            if create_checkout:
+                target = Path(args[-1])
+                target.mkdir(parents=True, exist_ok=True)
+                (target / ".git").mkdir()
+            return subprocess.CompletedProcess(args, 0, "", "")
+        if args[0] == "status":
+            return subprocess.CompletedProcess(args, 0, "", "")
+        if args[0] == "checkout":
+            checked_out["value"] = True
+        if args[0] == "rev-parse":
+            return subprocess.CompletedProcess(args, 0, _SHA + "\n", "")
+        return subprocess.CompletedProcess(args, 0, "", "")
+
+    return run
 
 
 @patch("src.github.repo_clone._check_git_available")
-@patch("src.github.repo_clone.subprocess.run")
+@patch("src.github.repo_clone._run_git")
 def test_clone_success(mock_run, mock_check_git, tmp_path):
-    mock_run.side_effect = _fake_git_clone_creates_dir
+    fake = _fake_git_runner()
+    mock_run.side_effect = fake
 
     target = clone_repository("psf", "requests", "https://github.com/psf/requests.git", tmp_path)
 
     assert target == tmp_path / "psf__requests"
     assert target.exists()
     assert (target / ".git").exists()
-    mock_run.assert_called_once()
+    assert any(call.args[0][0] == "clone" for call in mock_run.call_args_list)
 
 
 @patch("src.github.repo_clone._check_git_available")
-@patch("src.github.repo_clone.subprocess.run")
+@patch("src.github.repo_clone._run_git")
 def test_clone_postcondition_violation(mock_run, mock_check_git, tmp_path):
-    mock_run.return_value = MagicMock(returncode=0, stderr="", stdout="")
+    mock_run.side_effect = _fake_git_runner(create_checkout=False)
 
     with pytest.raises(RepositoryCloneError) as excinfo:
         clone_repository("owner", "repo", "https://github.com/owner/repo.git", tmp_path)
 
-    assert "does not exist" in str(excinfo.value)
+    assert "valid checkout" in str(excinfo.value)
 
 
 @patch("src.github.repo_clone._check_git_available")
-@patch("src.github.repo_clone.subprocess.run")
+@patch("src.github.repo_clone._run_git")
 def test_clone_failure_raises(mock_run, mock_check_git, tmp_path):
-    mock_run.return_value = MagicMock(returncode=128, stderr="repo not found", stdout="")
+    mock_run.side_effect = _fake_git_runner(fail_clone=True)
 
     with pytest.raises(RepositoryCloneError) as excinfo:
         clone_repository("o", "r", "https://github.com/o/r.git", tmp_path)
 
-    assert "128" in str(excinfo.value)
+    assert "mock clone failure" in str(excinfo.value)
 
 
 @patch("src.github.repo_clone._check_git_available")
-@patch("src.github.repo_clone.subprocess.run")
+@patch("src.github.repo_clone._run_git")
 def test_clone_reuses_existing(mock_run, mock_check_git, tmp_path):
+    mock_run.side_effect = _fake_git_runner()
     target = tmp_path / "psf__requests"
     (target / ".git").mkdir(parents=True)
 
     result = clone_repository("psf", "requests", "https://github.com/psf/requests.git", tmp_path)
 
     assert result == target
-    mock_run.assert_not_called()
+    assert any(call.args[0][0] == "ls-remote" for call in mock_run.call_args_list)
 
 
 def test_collect_basic(tmp_path):

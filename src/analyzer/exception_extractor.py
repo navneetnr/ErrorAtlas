@@ -77,7 +77,9 @@ def _aggregate_group(key: tuple, group: list[dict]) -> dict:
         {
             "file": r.get("file"),
             "line": r.get("line"),
+            "column": r.get("col"),
             "function": r.get("function"),
+            "source_evidence": r.get("source_evidence", ""),
         }
         for r in group
     ]

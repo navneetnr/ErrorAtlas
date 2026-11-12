@@ -32,6 +32,8 @@ import re
 from pathlib import Path
 from typing import Optional
 
+from src.github.repo_clone import is_safe_repository_file
+
 
 # Directories that never contain user-facing documentation
 _SKIP_DIR_NAMES = {
@@ -268,7 +270,9 @@ def _detect_type(path: Path) -> Optional[str]:
     return None
 
 
-def collect_documentation_files(repo_root: Path) -> list[dict]:
+def collect_documentation_files(
+    repo_root: Path, tracked_files: set[str] | list[str] | None = None,
+) -> list[dict]:
     """
     Find all documentation files (.md, .rst) under repo_root.
 
@@ -280,6 +284,7 @@ def collect_documentation_files(repo_root: Path) -> list[dict]:
         return []
 
     results: list[dict] = []
+    tracked = set(tracked_files) if tracked_files is not None else None
 
     for current_root, dirs, files in os.walk(repo_root):
         dirs[:] = [d for d in dirs if d not in _SKIP_DIR_NAMES]
@@ -295,8 +300,12 @@ def collect_documentation_files(repo_root: Path) -> list[dict]:
                 continue
             if _should_skip(rel):
                 continue
+            if tracked is not None and rel not in tracked:
+                continue
             if len(results) >= MAX_DOCUMENTATION_FILES:
                 return results
+            if not is_safe_repository_file(full, repo_root):
+                continue
             try:
                 if full.stat().st_size > MAX_DOCUMENTATION_FILE_BYTES:
                     continue
@@ -315,7 +324,9 @@ def collect_documentation_files(repo_root: Path) -> list[dict]:
 # ---------------------------------------------------------------------------
 # Corpus builder
 # ---------------------------------------------------------------------------
-def build_documentation_corpus(repo_root: Path) -> dict:
+def build_documentation_corpus(
+    repo_root: Path, tracked_files: set[str] | list[str] | None = None,
+) -> dict:
     """
     Build a searchable documentation corpus for a repository.
 
@@ -334,7 +345,7 @@ def build_documentation_corpus(repo_root: Path) -> dict:
         return corpus
 
     # Documentation files
-    for entry in collect_documentation_files(repo_root):
+    for entry in collect_documentation_files(repo_root, tracked_files=tracked_files):
         abs_path = Path(entry["abs_path"])
         try:
             raw = abs_path.read_text(encoding="utf-8-sig")
@@ -358,7 +369,7 @@ def build_documentation_corpus(repo_root: Path) -> dict:
     # Python docstrings — reuse repo_clone.collect_python_files
     try:
         from src.github.repo_clone import collect_python_files
-        py_files = collect_python_files(repo_root)
+        py_files = collect_python_files(repo_root, tracked_files=tracked_files)
     except Exception:
         py_files = []
 
