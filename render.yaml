@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: erroratlas-api
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ERRORATLAS_DB_PATH
+        value: data/erroratlas.sqlite3
+      - key: CORS_ORIGINS
+        value: https://erroratlas.vercel.app,http://localhost:5173,http://127.0.0.1:5173
+      - key: GITHUB_TOKEN
+        sync: false

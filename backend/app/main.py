@@ -34,7 +34,10 @@ async def lifespan(_app):
 
 app = FastAPI(title="ErrorAtlas API", version="1.0.0", description="Repository error analysis and GitHub issue diagnostics.", lifespan=lifespan)
 app.add_middleware(CORSMiddleware,
-    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","),
+    allow_origins=[origin.strip().rstrip("/") for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,https://erroratlas.vercel.app",
+    ).split(",") if origin.strip()],
     allow_credentials=True, allow_methods=["GET", "POST"], allow_headers=["*"])
 
 @app.get("/api/health")

@@ -101,6 +101,19 @@ Open:
 - API health: `http://127.0.0.1:8000/api/health`
 - Swagger documentation: `http://127.0.0.1:8000/docs`
 
+## Deploy the API to Render
+
+The repository includes a `render.yaml` Blueprint. Connect the repository to Render and create the service from that Blueprint. Its settings are:
+
+- Root Directory: `.` (repository root)
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`
+- Python: `3.12.8`
+
+Set `GITHUB_TOKEN` in Render for higher GitHub API limits; it is optional for public repositories. `ERRORATLAS_DB_PATH` and `CORS_ORIGINS` are set by the Blueprint. SQLite data on Render's ephemeral filesystem does not survive instance replacement; configure a persistent disk and point `ERRORATLAS_DB_PATH` into its mount path if saved analyses must persist across deploys.
+
+In the Vercel project, set `VITE_API_BASE_URL` to the actual Render service URL, without a trailing slash, then redeploy the frontend. The frontend uses same-origin requests when this variable is empty, which is useful with the local Vite development proxy. For local development, leave it unset.
+
 ## Run the Streamlit interface
 
 ```powershell

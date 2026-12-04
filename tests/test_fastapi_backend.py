@@ -29,6 +29,15 @@ def test_health_and_swagger_routes(client):
     assert client.get("/docs").status_code == 200
 
 
+def test_cors_allows_deployed_vercel_origin(client):
+    response=client.request("OPTIONS","/api/repositories/analyze",headers={
+        "Origin":"https://erroratlas.vercel.app",
+        "Access-Control-Request-Method":"POST",
+    })
+    assert response.status_code==200
+    assert response.headers["access-control-allow-origin"]=="https://erroratlas.vercel.app"
+
+
 def test_github_issue_endpoint_validates_repository_url(client):
     response=client.post("/api/github/issues",json={"repository_url":"https://example.com/x/y"})
     assert response.status_code==422
@@ -112,6 +121,24 @@ def test_analysis_reports_source_clone_failure_as_repository_stage(client,monkey
     response=client.post("/api/repositories/analyze",json={"repository_url":"https://github.com/o/r"})
     assert response.status_code==502
     assert "Repository source retrieval failed" in response.json()["detail"]
+
+
+def test_analysis_reports_missing_github_metadata_as_http_error(client,monkeypatch):
+    monkeypatch.setattr("src.analysis_engine.fetch_repository_metadata",lambda *args:None)
+    response=client.post("/api/repositories/analyze",json={"repository_url":"https://github.com/o/r"})
+    assert response.status_code==502
+    assert "missing or invalid repository metadata" in response.json()["detail"]
+
+
+def test_streamlit_entrypoint_does_not_execute_ui_when_imported(monkeypatch):
+    import importlib
+    import sys
+    import types
+
+    monkeypatch.setitem(sys.modules,"streamlit",types.ModuleType("streamlit"))
+    sys.modules.pop("main",None)
+    module=importlib.import_module("main")
+    assert callable(module.run_dashboard)
 
 
 def test_ml_status_is_transparent_about_untrained_classifier(client):

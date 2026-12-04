@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '', timeout: 180000 })
+const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL || '', timeout: 180000 })
 export const getOverview = () => api.get('/api/dashboard/overview').then(r => r.data)
 export const getRepositories = () => api.get('/api/repositories').then(r => r.data.repositories)
 export const getRepository = id => api.get(`/api/repositories/${id}`).then(r => r.data)

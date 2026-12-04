@@ -52,6 +52,14 @@ def analyze_target(target: str, *, output_dir: Path=Path("reports"),
     if target.strip().lower().startswith("https://"):
         parsed=parse_repository_url(target); owner,repo=parsed["owner"],parsed["repo"]
         repository=fetch_repository_metadata(owner,repo)
+        if not isinstance(repository, dict):
+            raise GitHubAPIError(
+                f"GitHub returned missing or invalid repository metadata for {owner}/{repo}."
+            )
+        if not repository.get("clone_url"):
+            raise GitHubAPIError(
+                f"GitHub repository metadata for {owner}/{repo} is missing its clone URL."
+            )
         if repository.get("size_kb",0)>512_000: raise ValueError("GitHub repository metadata exceeds configured size limit.")
         checkout=prepare_repository(owner,repo,parsed["clone_url"],Path(repository_cache_dir),repository.get("default_branch"))
         root=checkout["path"]; tracked=checkout.get("tracked_files")
