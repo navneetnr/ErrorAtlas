@@ -1,16 +1,20 @@
-"""Streamlit dashboard entry point. Run with: streamlit run main.py"""
+"""Streamlit dashboard and compatibility entry point for the FastAPI service."""
 from __future__ import annotations
 
-import logging
-
-import pandas as pd
-import streamlit as st
-
-from src.analysis import analyze_repository
-from src.prioritization.developer_demand import DemandWeights
-from src.reporting.report_generator import to_csv_report, to_json_report, to_markdown_report
+# Re-export the real ASGI application so Render configurations using ``main:app``
+# resolve correctly. The object and routes are defined only in backend.app.main.
+from backend.app.main import app
 
 def run_dashboard():
+    import logging
+
+    import pandas as pd
+    import streamlit as st
+
+    from src.analysis import analyze_repository
+    from src.prioritization.developer_demand import DemandWeights
+    from src.reporting.report_generator import to_csv_report, to_json_report, to_markdown_report
+
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
     st.set_page_config(page_title="ErrorAtlas", page_icon="🧭", layout="wide")

@@ -107,10 +107,12 @@ The repository includes a `render.yaml` Blueprint. Connect the repository to Ren
 
 - Root Directory: `.` (repository root)
 - Build Command: `pip install -r requirements.txt`
-- Start Command: `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`
+- Start Command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
 - Python: `3.12.8`
 
 Set `GITHUB_TOKEN` in Render for higher GitHub API limits; it is optional for public repositories. `ERRORATLAS_DB_PATH` and `CORS_ORIGINS` are set by the Blueprint. SQLite data on Render's ephemeral filesystem does not survive instance replacement; configure a persistent disk and point `ERRORATLAS_DB_PATH` into its mount path if saved analyses must persist across deploys.
+
+The root `main.py` exports the same FastAPI object defined in `backend.app.main`, so both `main:app` and `backend.app.main:app` point to the real API. Streamlit-only imports and dashboard execution remain inside `run_dashboard()` and its `__main__` guard.
 
 In the Vercel project, set `VITE_API_BASE_URL` to the actual Render service URL, without a trailing slash, then redeploy the frontend. The frontend uses same-origin requests when this variable is empty, which is useful with the local Vite development proxy. For local development, leave it unset.
 

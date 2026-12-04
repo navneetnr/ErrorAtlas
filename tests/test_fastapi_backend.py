@@ -130,15 +130,16 @@ def test_analysis_reports_missing_github_metadata_as_http_error(client,monkeypat
     assert "missing or invalid repository metadata" in response.json()["detail"]
 
 
-def test_streamlit_entrypoint_does_not_execute_ui_when_imported(monkeypatch):
+def test_root_entrypoint_reexports_api_without_loading_streamlit(monkeypatch):
     import importlib
     import sys
-    import types
 
-    monkeypatch.setitem(sys.modules,"streamlit",types.ModuleType("streamlit"))
+    monkeypatch.delitem(sys.modules,"streamlit",raising=False)
     sys.modules.pop("main",None)
     module=importlib.import_module("main")
+    assert module.app is app
     assert callable(module.run_dashboard)
+    assert "streamlit" not in sys.modules
 
 
 def test_ml_status_is_transparent_about_untrained_classifier(client):
