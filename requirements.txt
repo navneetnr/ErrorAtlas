@@ -4,3 +4,7 @@ markdown-it-py>=3.0
 streamlit>=1.36
 pandas>=2.0
 pytest>=8.0
+fastapi>=0.115
+uvicorn>=0.34
+httpx>=0.28
+scikit-learn>=1.6

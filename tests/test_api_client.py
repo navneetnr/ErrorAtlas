@@ -139,13 +139,49 @@ def test_fetch_metadata_timeout(mock_get):
 
 @patch("src.github.api_client.requests.get")
 def test_fetch_metadata_connection_error(mock_get):
-    mock_get.side_effect = requests.exceptions.ConnectionError()
+    mock_get.side_effect = requests.exceptions.ConnectionError("socket transport failed")
 
     with pytest.raises(GitHubAPIError) as excinfo:
         fetch_repository_metadata("owner", "repo")
 
     msg = str(excinfo.value)
-    assert "network" in msg.lower()
+    assert "connection to api.github.com failed" in msg.lower()
+    assert "internet connection" not in msg.lower()
+
+
+@patch("src.github.api_client.requests.get")
+@pytest.mark.parametrize(("exception", "expected"), [
+    (requests.exceptions.SSLError("certificate verify failed"), "SSL certificate verification failed"),
+    (requests.exceptions.ProxyError("proxy connection failed"), "Proxy connection failed"),
+    (requests.exceptions.Timeout(), "timed out"),
+    (requests.exceptions.ConnectionError("[Errno 11001] getaddrinfo failed"), "DNS resolution error"),
+    (requests.exceptions.ConnectionError("[WinError 10061] actively refused"), "Connection refused"),
+])
+def test_fetch_metadata_classifies_transport_failures(mock_get, exception, expected):
+    mock_get.side_effect = exception
+    with pytest.raises(GitHubAPIError, match=expected):
+        fetch_repository_metadata("navneetnr", "DeepFetch_Ai")
+    assert mock_get.call_args.args[0] == "https://api.github.com/repos/navneetnr/DeepFetch_Ai"
+
+
+@patch("src.github.api_client.requests.get")
+@pytest.mark.parametrize(("status", "payload", "headers", "expected"), [
+    (301, {"message": "Moved"}, {"Location": "https://api.github.com/repos/new/name"}, "moved"),
+    (403, {"message": "Resource not accessible"}, {"X-RateLimit-Remaining": "57"}, "access denied"),
+    (422, {"message": "Validation Failed"}, {}, "validation failed"),
+    (429, {"message": "Too Many Requests"}, {"Retry-After": "5"}, "too many requests"),
+])
+def test_fetch_metadata_reports_http_status_reason(mock_get, status, payload, headers, expected):
+    mock_get.return_value = _make_response(status, json_data=payload, headers=headers)
+    with pytest.raises(GitHubAPIError, match=expected):
+        fetch_repository_metadata("navneetnr", "DeepFetch_Ai")
+
+
+@patch("src.github.api_client.requests.get")
+def test_fetch_metadata_rejects_json_with_wrong_shape(mock_get):
+    mock_get.return_value = _make_response(200, json_data=["unexpected"])
+    with pytest.raises(GitHubAPIError, match="expected an object"):
+        fetch_repository_metadata("navneetnr", "DeepFetch_Ai")
 
 
 @patch("src.github.api_client.requests.get")
@@ -158,3 +194,43 @@ def test_fetch_metadata_invalid_json(mock_get):
 
     msg = str(excinfo.value)
     assert "json" in msg.lower()
+
+
+def test_github_diagnostic_reports_dns_http_auth_and_latency(monkeypatch):
+    from src.github.api_client import diagnose_github_connection
+
+    monkeypatch.setenv("GITHUB_TOKEN", "diagnostic-secret")
+    answers=[(2, 1, 6, "", ("192.0.2.1", 443)), (2, 1, 6, "", ("192.0.2.2", 443))]
+    response=MagicMock(status_code=200)
+    response.json.return_value={"resources":{"core":{"limit":5000,"remaining":4998,"reset":123}}}
+    with patch("src.github.api_client.socket.getaddrinfo", return_value=answers), patch(
+        "src.github.api_client.requests.get", return_value=response
+    ) as mock_get:
+        diagnostic=diagnose_github_connection()
+    assert diagnostic["backend_status"]=="ok"
+    assert diagnostic["github_reachable"] is True
+    assert diagnostic["dns_resolved"] is True
+    assert diagnostic["dns_addresses"]==2
+    assert diagnostic["http_status"]==200
+    assert diagnostic["authentication_status"]=="authenticated"
+    assert diagnostic["token_configured"] is True
+    assert diagnostic["rate_limit_limit"]==5000
+    assert diagnostic["rate_limit_remaining"]==4998
+    assert diagnostic["rate_limit_reset"]==123
+    assert diagnostic["response_time_ms"] is not None
+    assert "diagnostic-secret" not in str(diagnostic)
+    assert mock_get.call_args.kwargs["headers"]["Authorization"]=="Bearer diagnostic-secret"
+
+
+def test_github_diagnostic_reports_dns_failure_without_http_call(monkeypatch):
+    from src.github.api_client import diagnose_github_connection
+
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    with patch("src.github.api_client.socket.getaddrinfo", side_effect=OSError("temporary failure")), patch(
+        "src.github.api_client.requests.get"
+    ) as mock_get:
+        diagnostic=diagnose_github_connection()
+    assert diagnostic["dns_resolved"] is False
+    assert diagnostic["github_reachable"] is False
+    assert "DNS resolution error" in diagnostic["failure_reason"]
+    mock_get.assert_not_called()

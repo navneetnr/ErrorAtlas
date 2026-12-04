@@ -221,7 +221,9 @@ def prepare_repository(
                 f"Analyzed checkout SHA {actual!r} does not match verified remote SHA {remote_sha!r}."
             )
         tracked = _run_git(
-            ["ls-files", "-z", "--", "*.py", "*.md", "*.rst"], env=env, cwd=target_dir
+            ["ls-files", "-z", "--", "*.py", "*.java", "*.js", "*.jsx", "*.mjs", "*.cjs",
+             "*.ts", "*.tsx", "*.c", "*.h", "*.cpp", "*.hpp", "*.cc", "*.go", "*.php", "*.rb",
+             "*.md", "*.rst", "*.txt", "*.adoc", "README*"], env=env, cwd=target_dir
         ).stdout.split("\0")
         tracked_files = sorted(path.replace("\\", "/") for path in tracked if path)
         return {"path": target_dir, "branch": branch, "commit_sha": actual,

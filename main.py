@@ -49,7 +49,7 @@ c1.metric("Repository", repo.get("full_name", "Unknown"))
 c2.metric("Python files", result["python_files_analyzed"])
 c3.metric("Exception aggregates", len(result["exceptions"]))
 c4.metric("Potential gaps", len(gaps))
-c5.metric("Issues fetched", result["issues_fetched"])
+c5.metric("Actual GitHub issues", result["issues_fetched"] if result["issues_fetched"] is not None else "Unavailable")
 st.caption(f"{repo.get('description') or 'No repository description'} · {repo.get('language') or 'Unknown language'} · ⭐ {repo.get('stars', 0):,}")
 for warning in result.get("warnings", []):
     st.warning(warning)
@@ -60,7 +60,23 @@ with overview:
              "Status": g.get("documentation_status"), "Confidence": g.get("confidence"),
              "Occurrences": g.get("occurrences"), "Files": ", ".join(g.get("files", [])),
              "Functions": ", ".join(g.get("functions", []))} for g in result["gaps"]]
-    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, alt="Detected exception and documentation status summary")
+    stats = result.get("github_issue_stats", {})
+    st.subheader("GitHub issue fetching")
+    if stats.get("status") == "error":
+        st.error(f"Issue API request failed: {stats.get('reason', 'No error detail returned.')}")
+    elif stats.get("status") == "not_requested":
+        st.info(stats.get("reason", "GitHub issue fetching was not requested."))
+    else:
+        m1, m2, m3, m4, m5 = st.columns(5)
+        m1.metric("API records", stats.get("total_api_records", 0))
+        m2.metric("Actual issues", stats.get("actual_issues", 0))
+        m3.metric("Relevant issues", stats.get("relevant_issues", 0))
+        m4.metric("Duplicates removed", stats.get("duplicates_removed", 0))
+        m5.metric("Unrelated filtered", stats.get("unrelated_issues_filtered", 0))
+        if stats.get("reason"):
+            st.caption(stats["reason"])
+        st.caption(f"Pages fetched: {stats.get('pages_fetched', 0)} · Pull requests excluded: {stats.get('pull_requests_excluded', 0)} · Rate limit remaining: {stats.get('rate_limit_remaining', 'unknown')}")
     st.caption("'Undocumented' means no textual match was found by the configured matcher; treat it as a review candidate, not proof of missing documentation.")
 with priority:
     if gaps:
@@ -68,11 +84,12 @@ with priority:
                                "Demand weighted": g.get("demand_score", 0),
                                "Frequency rank": g.get("frequency_rank"),
                                "Severity rank": g.get("severity_rank")} for g in gaps])
-        st.dataframe(chart, use_container_width=True, hide_index=True)
-        st.bar_chart(chart.set_index("Exception")[["Demand weighted"]])
+        st.dataframe(chart, width="stretch", hide_index=True, alt="Priority scores and independent frequency and severity rankings")
+        st.bar_chart(chart.set_index("Exception")[["Demand weighted"]], alt="Demand-weighted scores for potential documentation gaps")
         selected = st.selectbox("Score breakdown", gaps, format_func=lambda g: f"{g.get('exception_name')} — {g.get('demand_score')}/100")
         st.json({"score": selected.get("demand_score"), "factors": selected.get("score_factors"),
                  "weighted points": selected.get("score_breakdown"), "weights": selected.get("scoring_weights")})
+        st.caption(selected.get("demand_explanation", "Insufficient GitHub issue evidence for developer-demand scoring."))
         st.caption("Frequency ranks AST occurrence counts. Severity ranks explicit severity terms found in extracted exception messages. Neither is a validated measure of real-world impact.")
     else:
         st.success("No potential gaps were identified by the current matching rules.")
@@ -84,7 +101,7 @@ with issues_tab:
                                "Relevance": issue.get("relevance"), "Matched terms": ", ".join(issue.get("matched_terms", [])),
                                "Updated": issue.get("updated_at"), "URL": issue.get("url")})
     if issue_rows:
-        st.dataframe(pd.DataFrame(issue_rows), use_container_width=True, hide_index=True, column_config={"URL": st.column_config.LinkColumn()})
+        st.dataframe(pd.DataFrame(issue_rows), width="stretch", hide_index=True, alt="GitHub issues matched to detected error candidates", column_config={"URL": st.column_config.LinkColumn()})
     else:
         st.info("No issue evidence matched the detected exception names, functions, or messages.")
 with detail:
@@ -95,6 +112,10 @@ with detail:
         st.write(selected.get("reasoning"))
         st.write("**Source locations**")
         st.json(selected.get("locations", []))
+        st.write("**Why it is considered undocumented**")
+        st.write(selected.get("reasoning"))
+        st.write("**Suggested documentation improvement**")
+        st.write(selected.get("documentation_improvement_suggestion", "Document the error conditions and expected handling based on the source evidence."))
         st.write("**Documentation evidence**")
         st.json(selected.get("evidence", []))
         st.write("**Related issues**")

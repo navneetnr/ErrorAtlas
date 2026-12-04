@@ -1,0 +1,3376 @@
+{
+  "repository": {
+    "name": "navneetnr/Bus-Passenger-Demand-Forecasting",
+    "url": "https://github.com/navneetnr/Bus-Passenger-Demand-Forecasting",
+    "local_path": "data\\repositories\\navneetnr__Bus-Passenger-Demand-Forecasting",
+    "languages": [
+      "python"
+    ],
+    "file_count": 10,
+    "files_analyzed": 10,
+    "unsupported_file_types": []
+  },
+  "repository_metadata": {
+    "full_name": "navneetnr/Bus-Passenger-Demand-Forecasting",
+    "description": null,
+    "stars": 1,
+    "forks": 0,
+    "language": "Python",
+    "default_branch": "main",
+    "size_kb": 8135,
+    "clone_url": "https://github.com/navneetnr/Bus-Passenger-Demand-Forecasting.git",
+    "html_url": "https://github.com/navneetnr/Bus-Passenger-Demand-Forecasting"
+  },
+  "supported_languages": [
+    "python"
+  ],
+  "files_analyzed": [
+    "app/app.py",
+    "check_data.py",
+    "src/baseline.py",
+    "src/data_validation.py",
+    "src/evaluate.py",
+    "src/generate_reports.py",
+    "src/predict.py",
+    "src/preprocessing.py",
+    "src/train.py",
+    "tests/test_model.py"
+  ],
+  "unsupported_file_types": [],
+  "unsupported_files": [],
+  "errors": [
+    {
+      "error_id": "9d9c85b6402f",
+      "exception_name": "ValueError",
+      "type": "exception_raise",
+      "language": "python",
+      "category": "exception_raise",
+      "message": null,
+      "file": "src/data_validation.py",
+      "line": 25,
+      "function": "validate_dataset",
+      "class": null,
+      "detection_method": "python_ast",
+      "source_evidence": [
+        "raise ValueError(f\"Missing columns: {missing_columns}\")",
+        "raise ValueError(\"Dataset is empty.\")",
+        "raise ValueError(\"Invalid departure_datetime values found.\")",
+        "raise ValueError(\"Passenger count must be numeric.\")",
+        "raise ValueError(\"Negative passenger counts found.\")",
+        "raise ValueError(\"Passenger counts must be whole numbers.\")",
+        "raise ValueError(\"Passenger count exceeds bus capacity.\")",
+        "raise ValueError("
+      ],
+      "confidence_score": 0.98,
+      "confidence": "high",
+      "context": {},
+      "occurrences": 9,
+      "locations": [
+        {
+          "file": "src/data_validation.py",
+          "line": 25,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(f\"Missing columns: {missing_columns}\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 28,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 35,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Invalid departure_datetime values found.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 38,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Passenger count must be numeric.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 41,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Negative passenger counts found.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 44,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Passenger counts must be whole numbers.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 47,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Passenger count exceeds bus capacity.\")"
+        },
+        {
+          "file": "src/preprocessing.py",
+          "line": 10,
+          "function": "load_dataset",
+          "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+        },
+        {
+          "file": "src/preprocessing.py",
+          "line": 27,
+          "function": "prepare_features",
+          "source_evidence": "raise ValueError("
+        }
+      ],
+      "files": [
+        "src/data_validation.py",
+        "src/preprocessing.py"
+      ],
+      "functions": [
+        "validate_dataset",
+        "load_dataset",
+        "prepare_features"
+      ],
+      "messages": [
+        "Dataset is empty.",
+        "Invalid departure_datetime values found.",
+        "Passenger count must be numeric.",
+        "Negative passenger counts found.",
+        "Passenger counts must be whole numbers.",
+        "Passenger count exceeds bus capacity."
+      ],
+      "documentation_status": "documented",
+      "documentation_evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "dataset, passenger, count, must, bus",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "check_data.py",
+          "section": null,
+          "matching_text": "invalid",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "passenger",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "dataset, passenger, count",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "dataset, passenger",
+          "matching_method": "lexical_context",
+          "confidence": 0.7,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "dataset",
+          "matching_method": "lexical_context",
+          "confidence": 0.35,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "passenger-count targets in this dataset are synthetic",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.22,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "dataset, passenger, count, must, bus",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "check_data.py",
+          "section": null,
+          "matching_text": "invalid",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "passenger",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "dataset, passenger, count",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "dataset, passenger",
+          "matching_method": "lexical_context",
+          "confidence": 0.7,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "dataset",
+          "matching_method": "lexical_context",
+          "confidence": 0.35,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "passenger-count targets in this dataset are synthetic",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.22,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "reasoning": "Relevant documentation evidence found.",
+      "classification_confidence": 0.97,
+      "related_issues": [],
+      "demand_score": 20.0,
+      "score_breakdown": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 20.0
+      },
+      "score_factors": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 1.0
+      },
+      "scoring_weights": {
+        "recurrence": 0.3,
+        "recency": 0.2,
+        "relevance": 0.3,
+        "gap_confidence": 0.2
+      },
+      "demand_rank": 2,
+      "frequency_rank": 2,
+      "severity_rank": 2,
+      "severity_score": 0.0,
+      "severity_evidence": [],
+      "documentation_improvement_suggestion": "Document the conditions and expected handling for ValueError at src/data_validation.py.",
+      "demand_evidence_status": "insufficient_github_issue_evidence",
+      "demand_explanation": "Insufficient GitHub issue evidence for developer-demand scoring."
+    },
+    {
+      "error_id": "3283ccc69235",
+      "exception_name": "AssertionError",
+      "type": "assertion_failure",
+      "language": "python",
+      "category": "assertion_failure",
+      "message": null,
+      "file": "tests/test_model.py",
+      "line": 22,
+      "function": "test_evaluation_metrics",
+      "class": null,
+      "detection_method": "python_ast",
+      "source_evidence": [
+        "assert result[\"MAE\"] == pytest.approx(10)",
+        "assert result[\"RMSE\"] == pytest.approx(10)",
+        "assert result[\"WAPE (%)\"] == pytest.approx(5)",
+        "assert len(train) == 70",
+        "assert len(validation) == 15",
+        "assert len(test) == 15",
+        "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()",
+        "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()",
+        "assert \"hour\" in result.columns",
+        "assert \"day_of_week\" in result.columns",
+        "assert \"is_peak\" in result.columns",
+        "assert result[\"passenger_count\"].tolist() == [40, 65]",
+        "assert predictions[0] == pytest.approx(50)",
+        "assert predictions[1] == pytest.approx(50)",
+        "assert predictions[2] == pytest.approx(45)"
+      ],
+      "confidence_score": 0.95,
+      "confidence": "high",
+      "context": {},
+      "occurrences": 15,
+      "locations": [
+        {
+          "file": "tests/test_model.py",
+          "line": 22,
+          "function": "test_evaluation_metrics",
+          "source_evidence": "assert result[\"MAE\"] == pytest.approx(10)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 23,
+          "function": "test_evaluation_metrics",
+          "source_evidence": "assert result[\"RMSE\"] == pytest.approx(10)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 24,
+          "function": "test_evaluation_metrics",
+          "source_evidence": "assert result[\"WAPE (%)\"] == pytest.approx(5)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 37,
+          "function": "test_chronological_split",
+          "source_evidence": "assert len(train) == 70"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 38,
+          "function": "test_chronological_split",
+          "source_evidence": "assert len(validation) == 15"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 39,
+          "function": "test_chronological_split",
+          "source_evidence": "assert len(test) == 15"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 41,
+          "function": "test_chronological_split",
+          "source_evidence": "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 42,
+          "function": "test_chronological_split",
+          "source_evidence": "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 58,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert \"hour\" in result.columns"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 59,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert \"day_of_week\" in result.columns"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 60,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert \"is_peak\" in result.columns"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 61,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert result[\"passenger_count\"].tolist() == [40, 65]"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 77,
+          "function": "test_route_hour_baseline",
+          "source_evidence": "assert predictions[0] == pytest.approx(50)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 78,
+          "function": "test_route_hour_baseline",
+          "source_evidence": "assert predictions[1] == pytest.approx(50)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 79,
+          "function": "test_route_hour_baseline",
+          "source_evidence": "assert predictions[2] == pytest.approx(45)"
+        }
+      ],
+      "files": [
+        "tests/test_model.py"
+      ],
+      "functions": [
+        "test_evaluation_metrics",
+        "test_chronological_split",
+        "test_feature_preparation",
+        "test_route_hour_baseline"
+      ],
+      "messages": [],
+      "documentation_status": "documented",
+      "documentation_evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.95,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/evaluate.py",
+          "section": null,
+          "matching_text": "mae, rmse, wape",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "mae, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "train, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "train, validation, test, hour",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "A chronological train/validation/test split was used.",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.127,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.95,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/evaluate.py",
+          "section": null,
+          "matching_text": "mae, rmse, wape",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "mae, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "train, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "train, validation, test, hour",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "A chronological train/validation/test split was used.",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.127,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "reasoning": "Relevant documentation evidence found.",
+      "classification_confidence": 0.97,
+      "related_issues": [],
+      "demand_score": 20.0,
+      "score_breakdown": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 20.0
+      },
+      "score_factors": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 1.0
+      },
+      "scoring_weights": {
+        "recurrence": 0.3,
+        "recency": 0.2,
+        "relevance": 0.3,
+        "gap_confidence": 0.2
+      },
+      "demand_rank": 1,
+      "frequency_rank": 1,
+      "severity_rank": 1,
+      "severity_score": 0.0,
+      "severity_evidence": [],
+      "documentation_improvement_suggestion": "Document the conditions and expected handling for AssertionError at tests/test_model.py.",
+      "demand_evidence_status": "insufficient_github_issue_evidence",
+      "demand_explanation": "Insufficient GitHub issue evidence for developer-demand scoring."
+    }
+  ],
+  "gaps": [
+    {
+      "error_id": "9d9c85b6402f",
+      "exception_name": "ValueError",
+      "type": "exception_raise",
+      "language": "python",
+      "category": "exception_raise",
+      "message": null,
+      "file": "src/data_validation.py",
+      "line": 25,
+      "function": "validate_dataset",
+      "class": null,
+      "detection_method": "python_ast",
+      "source_evidence": [
+        "raise ValueError(f\"Missing columns: {missing_columns}\")",
+        "raise ValueError(\"Dataset is empty.\")",
+        "raise ValueError(\"Invalid departure_datetime values found.\")",
+        "raise ValueError(\"Passenger count must be numeric.\")",
+        "raise ValueError(\"Negative passenger counts found.\")",
+        "raise ValueError(\"Passenger counts must be whole numbers.\")",
+        "raise ValueError(\"Passenger count exceeds bus capacity.\")",
+        "raise ValueError("
+      ],
+      "confidence_score": 0.98,
+      "confidence": "high",
+      "context": {},
+      "occurrences": 9,
+      "locations": [
+        {
+          "file": "src/data_validation.py",
+          "line": 25,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(f\"Missing columns: {missing_columns}\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 28,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 35,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Invalid departure_datetime values found.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 38,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Passenger count must be numeric.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 41,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Negative passenger counts found.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 44,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Passenger counts must be whole numbers.\")"
+        },
+        {
+          "file": "src/data_validation.py",
+          "line": 47,
+          "function": "validate_dataset",
+          "source_evidence": "raise ValueError(\"Passenger count exceeds bus capacity.\")"
+        },
+        {
+          "file": "src/preprocessing.py",
+          "line": 10,
+          "function": "load_dataset",
+          "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+        },
+        {
+          "file": "src/preprocessing.py",
+          "line": 27,
+          "function": "prepare_features",
+          "source_evidence": "raise ValueError("
+        }
+      ],
+      "files": [
+        "src/data_validation.py",
+        "src/preprocessing.py"
+      ],
+      "functions": [
+        "validate_dataset",
+        "load_dataset",
+        "prepare_features"
+      ],
+      "messages": [
+        "Dataset is empty.",
+        "Invalid departure_datetime values found.",
+        "Passenger count must be numeric.",
+        "Negative passenger counts found.",
+        "Passenger counts must be whole numbers.",
+        "Passenger count exceeds bus capacity."
+      ],
+      "documentation_status": "documented",
+      "documentation_evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "dataset, passenger, count, must, bus",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "check_data.py",
+          "section": null,
+          "matching_text": "invalid",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "passenger",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "dataset, passenger, count",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "dataset, passenger",
+          "matching_method": "lexical_context",
+          "confidence": 0.7,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "dataset",
+          "matching_method": "lexical_context",
+          "confidence": 0.35,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "passenger-count targets in this dataset are synthetic",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.22,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "dataset, passenger, count, must, bus",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "check_data.py",
+          "section": null,
+          "matching_text": "invalid",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "passenger",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.6,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "dataset, passenger, count",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "dataset, passenger",
+          "matching_method": "lexical_context",
+          "confidence": 0.7,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "dataset",
+          "matching_method": "lexical_context",
+          "confidence": 0.35,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "Bus Passenger-Demand Forecasting",
+          "matching_text": "passenger-count targets in this dataset are synthetic",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.22,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "reasoning": "Relevant documentation evidence found.",
+      "classification_confidence": 0.97,
+      "related_issues": [],
+      "demand_score": 20.0,
+      "score_breakdown": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 20.0
+      },
+      "score_factors": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 1.0
+      },
+      "scoring_weights": {
+        "recurrence": 0.3,
+        "recency": 0.2,
+        "relevance": 0.3,
+        "gap_confidence": 0.2
+      },
+      "demand_rank": 2,
+      "frequency_rank": 2,
+      "severity_rank": 2,
+      "severity_score": 0.0,
+      "severity_evidence": [],
+      "documentation_improvement_suggestion": "Document the conditions and expected handling for ValueError at src/data_validation.py.",
+      "demand_evidence_status": "insufficient_github_issue_evidence",
+      "demand_explanation": "Insufficient GitHub issue evidence for developer-demand scoring."
+    },
+    {
+      "error_id": "3283ccc69235",
+      "exception_name": "AssertionError",
+      "type": "assertion_failure",
+      "language": "python",
+      "category": "assertion_failure",
+      "message": null,
+      "file": "tests/test_model.py",
+      "line": 22,
+      "function": "test_evaluation_metrics",
+      "class": null,
+      "detection_method": "python_ast",
+      "source_evidence": [
+        "assert result[\"MAE\"] == pytest.approx(10)",
+        "assert result[\"RMSE\"] == pytest.approx(10)",
+        "assert result[\"WAPE (%)\"] == pytest.approx(5)",
+        "assert len(train) == 70",
+        "assert len(validation) == 15",
+        "assert len(test) == 15",
+        "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()",
+        "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()",
+        "assert \"hour\" in result.columns",
+        "assert \"day_of_week\" in result.columns",
+        "assert \"is_peak\" in result.columns",
+        "assert result[\"passenger_count\"].tolist() == [40, 65]",
+        "assert predictions[0] == pytest.approx(50)",
+        "assert predictions[1] == pytest.approx(50)",
+        "assert predictions[2] == pytest.approx(45)"
+      ],
+      "confidence_score": 0.95,
+      "confidence": "high",
+      "context": {},
+      "occurrences": 15,
+      "locations": [
+        {
+          "file": "tests/test_model.py",
+          "line": 22,
+          "function": "test_evaluation_metrics",
+          "source_evidence": "assert result[\"MAE\"] == pytest.approx(10)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 23,
+          "function": "test_evaluation_metrics",
+          "source_evidence": "assert result[\"RMSE\"] == pytest.approx(10)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 24,
+          "function": "test_evaluation_metrics",
+          "source_evidence": "assert result[\"WAPE (%)\"] == pytest.approx(5)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 37,
+          "function": "test_chronological_split",
+          "source_evidence": "assert len(train) == 70"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 38,
+          "function": "test_chronological_split",
+          "source_evidence": "assert len(validation) == 15"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 39,
+          "function": "test_chronological_split",
+          "source_evidence": "assert len(test) == 15"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 41,
+          "function": "test_chronological_split",
+          "source_evidence": "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 42,
+          "function": "test_chronological_split",
+          "source_evidence": "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 58,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert \"hour\" in result.columns"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 59,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert \"day_of_week\" in result.columns"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 60,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert \"is_peak\" in result.columns"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 61,
+          "function": "test_feature_preparation",
+          "source_evidence": "assert result[\"passenger_count\"].tolist() == [40, 65]"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 77,
+          "function": "test_route_hour_baseline",
+          "source_evidence": "assert predictions[0] == pytest.approx(50)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 78,
+          "function": "test_route_hour_baseline",
+          "source_evidence": "assert predictions[1] == pytest.approx(50)"
+        },
+        {
+          "file": "tests/test_model.py",
+          "line": 79,
+          "function": "test_route_hour_baseline",
+          "source_evidence": "assert predictions[2] == pytest.approx(45)"
+        }
+      ],
+      "files": [
+        "tests/test_model.py"
+      ],
+      "functions": [
+        "test_evaluation_metrics",
+        "test_chronological_split",
+        "test_feature_preparation",
+        "test_route_hour_baseline"
+      ],
+      "messages": [],
+      "documentation_status": "documented",
+      "documentation_evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.95,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/evaluate.py",
+          "section": null,
+          "matching_text": "mae, rmse, wape",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "mae, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "train, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "train, validation, test, hour",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "A chronological train/validation/test split was used.",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.127,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "Readme.md",
+          "section": null,
+          "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/baseline.py",
+          "section": null,
+          "matching_text": "test, hour",
+          "matching_method": "lexical_terms_with_behavior_context",
+          "confidence": 0.95,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/evaluate.py",
+          "section": null,
+          "matching_text": "mae, rmse, wape",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/generate_reports.py",
+          "section": null,
+          "matching_text": "mae, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/preprocessing.py",
+          "section": null,
+          "matching_text": "train, validation, test",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "src/train.py",
+          "section": null,
+          "matching_text": "train, validation, test, hour",
+          "matching_method": "lexical_context",
+          "confidence": 0.97,
+          "explanation": "Matched error identifiers and source context in repository documentation."
+        },
+        {
+          "file": "reports/final_report.md",
+          "section": "4. Validation Model Comparison",
+          "matching_text": "A chronological train/validation/test split was used.",
+          "matching_method": "tfidf_cosine_similarity",
+          "confidence": 0.127,
+          "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+        }
+      ],
+      "reasoning": "Relevant documentation evidence found.",
+      "classification_confidence": 0.97,
+      "related_issues": [],
+      "demand_score": 20.0,
+      "score_breakdown": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 20.0
+      },
+      "score_factors": {
+        "recurrence": 0.0,
+        "recency": 0.0,
+        "relevance": 0.0,
+        "gap_confidence": 1.0
+      },
+      "scoring_weights": {
+        "recurrence": 0.3,
+        "recency": 0.2,
+        "relevance": 0.3,
+        "gap_confidence": 0.2
+      },
+      "demand_rank": 1,
+      "frequency_rank": 1,
+      "severity_rank": 1,
+      "severity_score": 0.0,
+      "severity_evidence": [],
+      "documentation_improvement_suggestion": "Document the conditions and expected handling for AssertionError at tests/test_model.py.",
+      "demand_evidence_status": "insufficient_github_issue_evidence",
+      "demand_explanation": "Insufficient GitHub issue evidence for developer-demand scoring."
+    }
+  ],
+  "unsupported_languages": [],
+  "error_count": 2,
+  "error_categories": {
+    "assertion_failure": 1,
+    "exception_raise": 1
+  },
+  "errors_by_language": {
+    "python": 2
+  },
+  "errors_by_file": {
+    "src/data_validation.py": 1,
+    "src/preprocessing.py": 1,
+    "tests/test_model.py": 1
+  },
+  "documentation_status_counts": {
+    "documented": 2,
+    "undocumented": 0,
+    "uncertain": 0
+  },
+  "prioritization": {
+    "frequency": [
+      {
+        "error_id": "3283ccc69235",
+        "exception_name": "AssertionError",
+        "type": "assertion_failure",
+        "language": "python",
+        "category": "assertion_failure",
+        "message": null,
+        "file": "tests/test_model.py",
+        "line": 22,
+        "function": "test_evaluation_metrics",
+        "class": null,
+        "detection_method": "python_ast",
+        "source_evidence": [
+          "assert result[\"MAE\"] == pytest.approx(10)",
+          "assert result[\"RMSE\"] == pytest.approx(10)",
+          "assert result[\"WAPE (%)\"] == pytest.approx(5)",
+          "assert len(train) == 70",
+          "assert len(validation) == 15",
+          "assert len(test) == 15",
+          "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()",
+          "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()",
+          "assert \"hour\" in result.columns",
+          "assert \"day_of_week\" in result.columns",
+          "assert \"is_peak\" in result.columns",
+          "assert result[\"passenger_count\"].tolist() == [40, 65]",
+          "assert predictions[0] == pytest.approx(50)",
+          "assert predictions[1] == pytest.approx(50)",
+          "assert predictions[2] == pytest.approx(45)"
+        ],
+        "confidence_score": 0.95,
+        "confidence": "high",
+        "context": {},
+        "occurrences": 15,
+        "locations": [
+          {
+            "file": "tests/test_model.py",
+            "line": 22,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"MAE\"] == pytest.approx(10)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 23,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"RMSE\"] == pytest.approx(10)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 24,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"WAPE (%)\"] == pytest.approx(5)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 37,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(train) == 70"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 38,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(validation) == 15"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 39,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(test) == 15"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 41,
+            "function": "test_chronological_split",
+            "source_evidence": "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 42,
+            "function": "test_chronological_split",
+            "source_evidence": "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 58,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"hour\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 59,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"day_of_week\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 60,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"is_peak\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 61,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert result[\"passenger_count\"].tolist() == [40, 65]"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 77,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[0] == pytest.approx(50)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 78,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[1] == pytest.approx(50)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 79,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[2] == pytest.approx(45)"
+          }
+        ],
+        "files": [
+          "tests/test_model.py"
+        ],
+        "functions": [
+          "test_evaluation_metrics",
+          "test_chronological_split",
+          "test_feature_preparation",
+          "test_route_hour_baseline"
+        ],
+        "messages": [],
+        "documentation_status": "documented",
+        "documentation_evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.95,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/evaluate.py",
+            "section": null,
+            "matching_text": "mae, rmse, wape",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "mae, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "train, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "train, validation, test, hour",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "A chronological train/validation/test split was used.",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.127,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.95,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/evaluate.py",
+            "section": null,
+            "matching_text": "mae, rmse, wape",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "mae, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "train, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "train, validation, test, hour",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "A chronological train/validation/test split was used.",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.127,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "reasoning": "Relevant documentation evidence found.",
+        "classification_confidence": 0.97,
+        "related_issues": [],
+        "frequency_rank": 1
+      },
+      {
+        "error_id": "9d9c85b6402f",
+        "exception_name": "ValueError",
+        "type": "exception_raise",
+        "language": "python",
+        "category": "exception_raise",
+        "message": null,
+        "file": "src/data_validation.py",
+        "line": 25,
+        "function": "validate_dataset",
+        "class": null,
+        "detection_method": "python_ast",
+        "source_evidence": [
+          "raise ValueError(f\"Missing columns: {missing_columns}\")",
+          "raise ValueError(\"Dataset is empty.\")",
+          "raise ValueError(\"Invalid departure_datetime values found.\")",
+          "raise ValueError(\"Passenger count must be numeric.\")",
+          "raise ValueError(\"Negative passenger counts found.\")",
+          "raise ValueError(\"Passenger counts must be whole numbers.\")",
+          "raise ValueError(\"Passenger count exceeds bus capacity.\")",
+          "raise ValueError("
+        ],
+        "confidence_score": 0.98,
+        "confidence": "high",
+        "context": {},
+        "occurrences": 9,
+        "locations": [
+          {
+            "file": "src/data_validation.py",
+            "line": 25,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(f\"Missing columns: {missing_columns}\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 28,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 35,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Invalid departure_datetime values found.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 38,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger count must be numeric.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 41,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Negative passenger counts found.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 44,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger counts must be whole numbers.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 47,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger count exceeds bus capacity.\")"
+          },
+          {
+            "file": "src/preprocessing.py",
+            "line": 10,
+            "function": "load_dataset",
+            "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+          },
+          {
+            "file": "src/preprocessing.py",
+            "line": 27,
+            "function": "prepare_features",
+            "source_evidence": "raise ValueError("
+          }
+        ],
+        "files": [
+          "src/data_validation.py",
+          "src/preprocessing.py"
+        ],
+        "functions": [
+          "validate_dataset",
+          "load_dataset",
+          "prepare_features"
+        ],
+        "messages": [
+          "Dataset is empty.",
+          "Invalid departure_datetime values found.",
+          "Passenger count must be numeric.",
+          "Negative passenger counts found.",
+          "Passenger counts must be whole numbers.",
+          "Passenger count exceeds bus capacity."
+        ],
+        "documentation_status": "documented",
+        "documentation_evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "dataset, passenger, count, must, bus",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "check_data.py",
+            "section": null,
+            "matching_text": "invalid",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "passenger",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "dataset, passenger, count",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "dataset, passenger",
+            "matching_method": "lexical_context",
+            "confidence": 0.7,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "dataset",
+            "matching_method": "lexical_context",
+            "confidence": 0.35,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "passenger-count targets in this dataset are synthetic",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.22,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "dataset, passenger, count, must, bus",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "check_data.py",
+            "section": null,
+            "matching_text": "invalid",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "passenger",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "dataset, passenger, count",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "dataset, passenger",
+            "matching_method": "lexical_context",
+            "confidence": 0.7,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "dataset",
+            "matching_method": "lexical_context",
+            "confidence": 0.35,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "passenger-count targets in this dataset are synthetic",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.22,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "reasoning": "Relevant documentation evidence found.",
+        "classification_confidence": 0.97,
+        "related_issues": [],
+        "frequency_rank": 2
+      }
+    ],
+    "severity": [
+      {
+        "error_id": "3283ccc69235",
+        "exception_name": "AssertionError",
+        "type": "assertion_failure",
+        "language": "python",
+        "category": "assertion_failure",
+        "message": null,
+        "file": "tests/test_model.py",
+        "line": 22,
+        "function": "test_evaluation_metrics",
+        "class": null,
+        "detection_method": "python_ast",
+        "source_evidence": [
+          "assert result[\"MAE\"] == pytest.approx(10)",
+          "assert result[\"RMSE\"] == pytest.approx(10)",
+          "assert result[\"WAPE (%)\"] == pytest.approx(5)",
+          "assert len(train) == 70",
+          "assert len(validation) == 15",
+          "assert len(test) == 15",
+          "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()",
+          "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()",
+          "assert \"hour\" in result.columns",
+          "assert \"day_of_week\" in result.columns",
+          "assert \"is_peak\" in result.columns",
+          "assert result[\"passenger_count\"].tolist() == [40, 65]",
+          "assert predictions[0] == pytest.approx(50)",
+          "assert predictions[1] == pytest.approx(50)",
+          "assert predictions[2] == pytest.approx(45)"
+        ],
+        "confidence_score": 0.95,
+        "confidence": "high",
+        "context": {},
+        "occurrences": 15,
+        "locations": [
+          {
+            "file": "tests/test_model.py",
+            "line": 22,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"MAE\"] == pytest.approx(10)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 23,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"RMSE\"] == pytest.approx(10)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 24,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"WAPE (%)\"] == pytest.approx(5)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 37,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(train) == 70"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 38,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(validation) == 15"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 39,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(test) == 15"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 41,
+            "function": "test_chronological_split",
+            "source_evidence": "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 42,
+            "function": "test_chronological_split",
+            "source_evidence": "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 58,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"hour\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 59,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"day_of_week\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 60,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"is_peak\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 61,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert result[\"passenger_count\"].tolist() == [40, 65]"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 77,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[0] == pytest.approx(50)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 78,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[1] == pytest.approx(50)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 79,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[2] == pytest.approx(45)"
+          }
+        ],
+        "files": [
+          "tests/test_model.py"
+        ],
+        "functions": [
+          "test_evaluation_metrics",
+          "test_chronological_split",
+          "test_feature_preparation",
+          "test_route_hour_baseline"
+        ],
+        "messages": [],
+        "documentation_status": "documented",
+        "documentation_evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.95,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/evaluate.py",
+            "section": null,
+            "matching_text": "mae, rmse, wape",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "mae, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "train, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "train, validation, test, hour",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "A chronological train/validation/test split was used.",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.127,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.95,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/evaluate.py",
+            "section": null,
+            "matching_text": "mae, rmse, wape",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "mae, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "train, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "train, validation, test, hour",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "A chronological train/validation/test split was used.",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.127,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "reasoning": "Relevant documentation evidence found.",
+        "classification_confidence": 0.97,
+        "related_issues": [],
+        "severity_score": 0.0,
+        "severity_evidence": [],
+        "severity_rank": 1
+      },
+      {
+        "error_id": "9d9c85b6402f",
+        "exception_name": "ValueError",
+        "type": "exception_raise",
+        "language": "python",
+        "category": "exception_raise",
+        "message": null,
+        "file": "src/data_validation.py",
+        "line": 25,
+        "function": "validate_dataset",
+        "class": null,
+        "detection_method": "python_ast",
+        "source_evidence": [
+          "raise ValueError(f\"Missing columns: {missing_columns}\")",
+          "raise ValueError(\"Dataset is empty.\")",
+          "raise ValueError(\"Invalid departure_datetime values found.\")",
+          "raise ValueError(\"Passenger count must be numeric.\")",
+          "raise ValueError(\"Negative passenger counts found.\")",
+          "raise ValueError(\"Passenger counts must be whole numbers.\")",
+          "raise ValueError(\"Passenger count exceeds bus capacity.\")",
+          "raise ValueError("
+        ],
+        "confidence_score": 0.98,
+        "confidence": "high",
+        "context": {},
+        "occurrences": 9,
+        "locations": [
+          {
+            "file": "src/data_validation.py",
+            "line": 25,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(f\"Missing columns: {missing_columns}\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 28,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 35,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Invalid departure_datetime values found.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 38,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger count must be numeric.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 41,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Negative passenger counts found.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 44,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger counts must be whole numbers.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 47,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger count exceeds bus capacity.\")"
+          },
+          {
+            "file": "src/preprocessing.py",
+            "line": 10,
+            "function": "load_dataset",
+            "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+          },
+          {
+            "file": "src/preprocessing.py",
+            "line": 27,
+            "function": "prepare_features",
+            "source_evidence": "raise ValueError("
+          }
+        ],
+        "files": [
+          "src/data_validation.py",
+          "src/preprocessing.py"
+        ],
+        "functions": [
+          "validate_dataset",
+          "load_dataset",
+          "prepare_features"
+        ],
+        "messages": [
+          "Dataset is empty.",
+          "Invalid departure_datetime values found.",
+          "Passenger count must be numeric.",
+          "Negative passenger counts found.",
+          "Passenger counts must be whole numbers.",
+          "Passenger count exceeds bus capacity."
+        ],
+        "documentation_status": "documented",
+        "documentation_evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "dataset, passenger, count, must, bus",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "check_data.py",
+            "section": null,
+            "matching_text": "invalid",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "passenger",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "dataset, passenger, count",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "dataset, passenger",
+            "matching_method": "lexical_context",
+            "confidence": 0.7,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "dataset",
+            "matching_method": "lexical_context",
+            "confidence": 0.35,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "passenger-count targets in this dataset are synthetic",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.22,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "dataset, passenger, count, must, bus",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "check_data.py",
+            "section": null,
+            "matching_text": "invalid",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "passenger",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "dataset, passenger, count",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "dataset, passenger",
+            "matching_method": "lexical_context",
+            "confidence": 0.7,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "dataset",
+            "matching_method": "lexical_context",
+            "confidence": 0.35,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "passenger-count targets in this dataset are synthetic",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.22,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "reasoning": "Relevant documentation evidence found.",
+        "classification_confidence": 0.97,
+        "related_issues": [],
+        "severity_score": 0.0,
+        "severity_evidence": [],
+        "severity_rank": 2
+      }
+    ],
+    "developer_demand": [
+      {
+        "error_id": "3283ccc69235",
+        "exception_name": "AssertionError",
+        "type": "assertion_failure",
+        "language": "python",
+        "category": "assertion_failure",
+        "message": null,
+        "file": "tests/test_model.py",
+        "line": 22,
+        "function": "test_evaluation_metrics",
+        "class": null,
+        "detection_method": "python_ast",
+        "source_evidence": [
+          "assert result[\"MAE\"] == pytest.approx(10)",
+          "assert result[\"RMSE\"] == pytest.approx(10)",
+          "assert result[\"WAPE (%)\"] == pytest.approx(5)",
+          "assert len(train) == 70",
+          "assert len(validation) == 15",
+          "assert len(test) == 15",
+          "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()",
+          "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()",
+          "assert \"hour\" in result.columns",
+          "assert \"day_of_week\" in result.columns",
+          "assert \"is_peak\" in result.columns",
+          "assert result[\"passenger_count\"].tolist() == [40, 65]",
+          "assert predictions[0] == pytest.approx(50)",
+          "assert predictions[1] == pytest.approx(50)",
+          "assert predictions[2] == pytest.approx(45)"
+        ],
+        "confidence_score": 0.95,
+        "confidence": "high",
+        "context": {},
+        "occurrences": 15,
+        "locations": [
+          {
+            "file": "tests/test_model.py",
+            "line": 22,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"MAE\"] == pytest.approx(10)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 23,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"RMSE\"] == pytest.approx(10)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 24,
+            "function": "test_evaluation_metrics",
+            "source_evidence": "assert result[\"WAPE (%)\"] == pytest.approx(5)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 37,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(train) == 70"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 38,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(validation) == 15"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 39,
+            "function": "test_chronological_split",
+            "source_evidence": "assert len(test) == 15"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 41,
+            "function": "test_chronological_split",
+            "source_evidence": "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 42,
+            "function": "test_chronological_split",
+            "source_evidence": "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 58,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"hour\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 59,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"day_of_week\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 60,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert \"is_peak\" in result.columns"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 61,
+            "function": "test_feature_preparation",
+            "source_evidence": "assert result[\"passenger_count\"].tolist() == [40, 65]"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 77,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[0] == pytest.approx(50)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 78,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[1] == pytest.approx(50)"
+          },
+          {
+            "file": "tests/test_model.py",
+            "line": 79,
+            "function": "test_route_hour_baseline",
+            "source_evidence": "assert predictions[2] == pytest.approx(45)"
+          }
+        ],
+        "files": [
+          "tests/test_model.py"
+        ],
+        "functions": [
+          "test_evaluation_metrics",
+          "test_chronological_split",
+          "test_feature_preparation",
+          "test_route_hour_baseline"
+        ],
+        "messages": [],
+        "documentation_status": "documented",
+        "documentation_evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.95,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/evaluate.py",
+            "section": null,
+            "matching_text": "mae, rmse, wape",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "mae, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "train, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "train, validation, test, hour",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "A chronological train/validation/test split was used.",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.127,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "test, hour",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.95,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/evaluate.py",
+            "section": null,
+            "matching_text": "mae, rmse, wape",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "mae, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "train, validation, test",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "train, validation, test, hour",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "4. Validation Model Comparison",
+            "matching_text": "A chronological train/validation/test split was used.",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.127,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "reasoning": "Relevant documentation evidence found.",
+        "classification_confidence": 0.97,
+        "related_issues": [],
+        "demand_score": 20.0,
+        "score_breakdown": {
+          "recurrence": 0.0,
+          "recency": 0.0,
+          "relevance": 0.0,
+          "gap_confidence": 20.0
+        },
+        "score_factors": {
+          "recurrence": 0.0,
+          "recency": 0.0,
+          "relevance": 0.0,
+          "gap_confidence": 1.0
+        },
+        "scoring_weights": {
+          "recurrence": 0.3,
+          "recency": 0.2,
+          "relevance": 0.3,
+          "gap_confidence": 0.2
+        },
+        "demand_rank": 1
+      },
+      {
+        "error_id": "9d9c85b6402f",
+        "exception_name": "ValueError",
+        "type": "exception_raise",
+        "language": "python",
+        "category": "exception_raise",
+        "message": null,
+        "file": "src/data_validation.py",
+        "line": 25,
+        "function": "validate_dataset",
+        "class": null,
+        "detection_method": "python_ast",
+        "source_evidence": [
+          "raise ValueError(f\"Missing columns: {missing_columns}\")",
+          "raise ValueError(\"Dataset is empty.\")",
+          "raise ValueError(\"Invalid departure_datetime values found.\")",
+          "raise ValueError(\"Passenger count must be numeric.\")",
+          "raise ValueError(\"Negative passenger counts found.\")",
+          "raise ValueError(\"Passenger counts must be whole numbers.\")",
+          "raise ValueError(\"Passenger count exceeds bus capacity.\")",
+          "raise ValueError("
+        ],
+        "confidence_score": 0.98,
+        "confidence": "high",
+        "context": {},
+        "occurrences": 9,
+        "locations": [
+          {
+            "file": "src/data_validation.py",
+            "line": 25,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(f\"Missing columns: {missing_columns}\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 28,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 35,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Invalid departure_datetime values found.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 38,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger count must be numeric.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 41,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Negative passenger counts found.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 44,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger counts must be whole numbers.\")"
+          },
+          {
+            "file": "src/data_validation.py",
+            "line": 47,
+            "function": "validate_dataset",
+            "source_evidence": "raise ValueError(\"Passenger count exceeds bus capacity.\")"
+          },
+          {
+            "file": "src/preprocessing.py",
+            "line": 10,
+            "function": "load_dataset",
+            "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+          },
+          {
+            "file": "src/preprocessing.py",
+            "line": 27,
+            "function": "prepare_features",
+            "source_evidence": "raise ValueError("
+          }
+        ],
+        "files": [
+          "src/data_validation.py",
+          "src/preprocessing.py"
+        ],
+        "functions": [
+          "validate_dataset",
+          "load_dataset",
+          "prepare_features"
+        ],
+        "messages": [
+          "Dataset is empty.",
+          "Invalid departure_datetime values found.",
+          "Passenger count must be numeric.",
+          "Negative passenger counts found.",
+          "Passenger counts must be whole numbers.",
+          "Passenger count exceeds bus capacity."
+        ],
+        "documentation_status": "documented",
+        "documentation_evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "dataset, passenger, count, must, bus",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "check_data.py",
+            "section": null,
+            "matching_text": "invalid",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "passenger",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "dataset, passenger, count",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "dataset, passenger",
+            "matching_method": "lexical_context",
+            "confidence": 0.7,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "dataset",
+            "matching_method": "lexical_context",
+            "confidence": 0.35,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "passenger-count targets in this dataset are synthetic",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.22,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "evidence": [
+          {
+            "file": "Readme.md",
+            "section": null,
+            "matching_text": "dataset, passenger, count, must, bus",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "check_data.py",
+            "section": null,
+            "matching_text": "invalid",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/baseline.py",
+            "section": null,
+            "matching_text": "passenger",
+            "matching_method": "lexical_terms_with_behavior_context",
+            "confidence": 0.6,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/generate_reports.py",
+            "section": null,
+            "matching_text": "dataset, passenger, count",
+            "matching_method": "lexical_context",
+            "confidence": 0.97,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/preprocessing.py",
+            "section": null,
+            "matching_text": "dataset, passenger",
+            "matching_method": "lexical_context",
+            "confidence": 0.7,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "src/train.py",
+            "section": null,
+            "matching_text": "dataset",
+            "matching_method": "lexical_context",
+            "confidence": 0.35,
+            "explanation": "Matched error identifiers and source context in repository documentation."
+          },
+          {
+            "file": "reports/final_report.md",
+            "section": "Bus Passenger-Demand Forecasting",
+            "matching_text": "passenger-count targets in this dataset are synthetic",
+            "matching_method": "tfidf_cosine_similarity",
+            "confidence": 0.22,
+            "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+          }
+        ],
+        "reasoning": "Relevant documentation evidence found.",
+        "classification_confidence": 0.97,
+        "related_issues": [],
+        "demand_score": 20.0,
+        "score_breakdown": {
+          "recurrence": 0.0,
+          "recency": 0.0,
+          "relevance": 0.0,
+          "gap_confidence": 20.0
+        },
+        "score_factors": {
+          "recurrence": 0.0,
+          "recency": 0.0,
+          "relevance": 0.0,
+          "gap_confidence": 1.0
+        },
+        "scoring_weights": {
+          "recurrence": 0.3,
+          "recency": 0.2,
+          "relevance": 0.3,
+          "gap_confidence": 0.2
+        },
+        "demand_rank": 2
+      }
+    ],
+    "by_documentation_status": {
+      "documented": [
+        {
+          "error_id": "9d9c85b6402f",
+          "exception_name": "ValueError",
+          "type": "exception_raise",
+          "language": "python",
+          "category": "exception_raise",
+          "message": null,
+          "file": "src/data_validation.py",
+          "line": 25,
+          "function": "validate_dataset",
+          "class": null,
+          "detection_method": "python_ast",
+          "source_evidence": [
+            "raise ValueError(f\"Missing columns: {missing_columns}\")",
+            "raise ValueError(\"Dataset is empty.\")",
+            "raise ValueError(\"Invalid departure_datetime values found.\")",
+            "raise ValueError(\"Passenger count must be numeric.\")",
+            "raise ValueError(\"Negative passenger counts found.\")",
+            "raise ValueError(\"Passenger counts must be whole numbers.\")",
+            "raise ValueError(\"Passenger count exceeds bus capacity.\")",
+            "raise ValueError("
+          ],
+          "confidence_score": 0.98,
+          "confidence": "high",
+          "context": {},
+          "occurrences": 9,
+          "locations": [
+            {
+              "file": "src/data_validation.py",
+              "line": 25,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(f\"Missing columns: {missing_columns}\")"
+            },
+            {
+              "file": "src/data_validation.py",
+              "line": 28,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+            },
+            {
+              "file": "src/data_validation.py",
+              "line": 35,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(\"Invalid departure_datetime values found.\")"
+            },
+            {
+              "file": "src/data_validation.py",
+              "line": 38,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(\"Passenger count must be numeric.\")"
+            },
+            {
+              "file": "src/data_validation.py",
+              "line": 41,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(\"Negative passenger counts found.\")"
+            },
+            {
+              "file": "src/data_validation.py",
+              "line": 44,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(\"Passenger counts must be whole numbers.\")"
+            },
+            {
+              "file": "src/data_validation.py",
+              "line": 47,
+              "function": "validate_dataset",
+              "source_evidence": "raise ValueError(\"Passenger count exceeds bus capacity.\")"
+            },
+            {
+              "file": "src/preprocessing.py",
+              "line": 10,
+              "function": "load_dataset",
+              "source_evidence": "raise ValueError(\"Dataset is empty.\")"
+            },
+            {
+              "file": "src/preprocessing.py",
+              "line": 27,
+              "function": "prepare_features",
+              "source_evidence": "raise ValueError("
+            }
+          ],
+          "files": [
+            "src/data_validation.py",
+            "src/preprocessing.py"
+          ],
+          "functions": [
+            "validate_dataset",
+            "load_dataset",
+            "prepare_features"
+          ],
+          "messages": [
+            "Dataset is empty.",
+            "Invalid departure_datetime values found.",
+            "Passenger count must be numeric.",
+            "Negative passenger counts found.",
+            "Passenger counts must be whole numbers.",
+            "Passenger count exceeds bus capacity."
+          ],
+          "documentation_status": "documented",
+          "documentation_evidence": [
+            {
+              "file": "Readme.md",
+              "section": null,
+              "matching_text": "dataset, passenger, count, must, bus",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "Bus Passenger-Demand Forecasting",
+              "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "check_data.py",
+              "section": null,
+              "matching_text": "invalid",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.6,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/baseline.py",
+              "section": null,
+              "matching_text": "passenger",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.6,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/generate_reports.py",
+              "section": null,
+              "matching_text": "dataset, passenger, count",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/preprocessing.py",
+              "section": null,
+              "matching_text": "dataset, passenger",
+              "matching_method": "lexical_context",
+              "confidence": 0.7,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/train.py",
+              "section": null,
+              "matching_text": "dataset",
+              "matching_method": "lexical_context",
+              "confidence": 0.35,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "Bus Passenger-Demand Forecasting",
+              "matching_text": "passenger-count targets in this dataset are synthetic",
+              "matching_method": "tfidf_cosine_similarity",
+              "confidence": 0.22,
+              "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+            }
+          ],
+          "evidence": [
+            {
+              "file": "Readme.md",
+              "section": null,
+              "matching_text": "dataset, passenger, count, must, bus",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "Bus Passenger-Demand Forecasting",
+              "matching_text": "missing, dataset, values, passenger, count, counts, bus, capacity",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "check_data.py",
+              "section": null,
+              "matching_text": "invalid",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.6,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/baseline.py",
+              "section": null,
+              "matching_text": "passenger",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.6,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/generate_reports.py",
+              "section": null,
+              "matching_text": "dataset, passenger, count",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/preprocessing.py",
+              "section": null,
+              "matching_text": "dataset, passenger",
+              "matching_method": "lexical_context",
+              "confidence": 0.7,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/train.py",
+              "section": null,
+              "matching_text": "dataset",
+              "matching_method": "lexical_context",
+              "confidence": 0.35,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "Bus Passenger-Demand Forecasting",
+              "matching_text": "passenger-count targets in this dataset are synthetic",
+              "matching_method": "tfidf_cosine_similarity",
+              "confidence": 0.22,
+              "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+            }
+          ],
+          "reasoning": "Relevant documentation evidence found.",
+          "classification_confidence": 0.97,
+          "related_issues": [],
+          "demand_score": 20.0,
+          "score_breakdown": {
+            "recurrence": 0.0,
+            "recency": 0.0,
+            "relevance": 0.0,
+            "gap_confidence": 20.0
+          },
+          "score_factors": {
+            "recurrence": 0.0,
+            "recency": 0.0,
+            "relevance": 0.0,
+            "gap_confidence": 1.0
+          },
+          "scoring_weights": {
+            "recurrence": 0.3,
+            "recency": 0.2,
+            "relevance": 0.3,
+            "gap_confidence": 0.2
+          },
+          "demand_rank": 2,
+          "frequency_rank": 2,
+          "severity_rank": 2,
+          "severity_score": 0.0,
+          "severity_evidence": [],
+          "documentation_improvement_suggestion": "Document the conditions and expected handling for ValueError at src/data_validation.py.",
+          "demand_evidence_status": "insufficient_github_issue_evidence",
+          "demand_explanation": "Insufficient GitHub issue evidence for developer-demand scoring."
+        },
+        {
+          "error_id": "3283ccc69235",
+          "exception_name": "AssertionError",
+          "type": "assertion_failure",
+          "language": "python",
+          "category": "assertion_failure",
+          "message": null,
+          "file": "tests/test_model.py",
+          "line": 22,
+          "function": "test_evaluation_metrics",
+          "class": null,
+          "detection_method": "python_ast",
+          "source_evidence": [
+            "assert result[\"MAE\"] == pytest.approx(10)",
+            "assert result[\"RMSE\"] == pytest.approx(10)",
+            "assert result[\"WAPE (%)\"] == pytest.approx(5)",
+            "assert len(train) == 70",
+            "assert len(validation) == 15",
+            "assert len(test) == 15",
+            "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()",
+            "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()",
+            "assert \"hour\" in result.columns",
+            "assert \"day_of_week\" in result.columns",
+            "assert \"is_peak\" in result.columns",
+            "assert result[\"passenger_count\"].tolist() == [40, 65]",
+            "assert predictions[0] == pytest.approx(50)",
+            "assert predictions[1] == pytest.approx(50)",
+            "assert predictions[2] == pytest.approx(45)"
+          ],
+          "confidence_score": 0.95,
+          "confidence": "high",
+          "context": {},
+          "occurrences": 15,
+          "locations": [
+            {
+              "file": "tests/test_model.py",
+              "line": 22,
+              "function": "test_evaluation_metrics",
+              "source_evidence": "assert result[\"MAE\"] == pytest.approx(10)"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 23,
+              "function": "test_evaluation_metrics",
+              "source_evidence": "assert result[\"RMSE\"] == pytest.approx(10)"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 24,
+              "function": "test_evaluation_metrics",
+              "source_evidence": "assert result[\"WAPE (%)\"] == pytest.approx(5)"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 37,
+              "function": "test_chronological_split",
+              "source_evidence": "assert len(train) == 70"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 38,
+              "function": "test_chronological_split",
+              "source_evidence": "assert len(validation) == 15"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 39,
+              "function": "test_chronological_split",
+              "source_evidence": "assert len(test) == 15"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 41,
+              "function": "test_chronological_split",
+              "source_evidence": "assert train[\"departure_time\"].max() < validation[\"departure_time\"].min()"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 42,
+              "function": "test_chronological_split",
+              "source_evidence": "assert validation[\"departure_time\"].max() < test[\"departure_time\"].min()"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 58,
+              "function": "test_feature_preparation",
+              "source_evidence": "assert \"hour\" in result.columns"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 59,
+              "function": "test_feature_preparation",
+              "source_evidence": "assert \"day_of_week\" in result.columns"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 60,
+              "function": "test_feature_preparation",
+              "source_evidence": "assert \"is_peak\" in result.columns"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 61,
+              "function": "test_feature_preparation",
+              "source_evidence": "assert result[\"passenger_count\"].tolist() == [40, 65]"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 77,
+              "function": "test_route_hour_baseline",
+              "source_evidence": "assert predictions[0] == pytest.approx(50)"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 78,
+              "function": "test_route_hour_baseline",
+              "source_evidence": "assert predictions[1] == pytest.approx(50)"
+            },
+            {
+              "file": "tests/test_model.py",
+              "line": 79,
+              "function": "test_route_hour_baseline",
+              "source_evidence": "assert predictions[2] == pytest.approx(45)"
+            }
+          ],
+          "files": [
+            "tests/test_model.py"
+          ],
+          "functions": [
+            "test_evaluation_metrics",
+            "test_chronological_split",
+            "test_feature_preparation",
+            "test_route_hour_baseline"
+          ],
+          "messages": [],
+          "documentation_status": "documented",
+          "documentation_evidence": [
+            {
+              "file": "Readme.md",
+              "section": null,
+              "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "4. Validation Model Comparison",
+              "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/baseline.py",
+              "section": null,
+              "matching_text": "test, hour",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.95,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/evaluate.py",
+              "section": null,
+              "matching_text": "mae, rmse, wape",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/generate_reports.py",
+              "section": null,
+              "matching_text": "mae, validation, test",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/preprocessing.py",
+              "section": null,
+              "matching_text": "train, validation, test",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/train.py",
+              "section": null,
+              "matching_text": "train, validation, test, hour",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "4. Validation Model Comparison",
+              "matching_text": "A chronological train/validation/test split was used.",
+              "matching_method": "tfidf_cosine_similarity",
+              "confidence": 0.127,
+              "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+            }
+          ],
+          "evidence": [
+            {
+              "file": "Readme.md",
+              "section": null,
+              "matching_text": "mae, pytest, rmse, wape, train, validation, test, hour, predictions",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "4. Validation Model Comparison",
+              "matching_text": "result, mae, rmse, wape, train, validation, test, hour",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/baseline.py",
+              "section": null,
+              "matching_text": "test, hour",
+              "matching_method": "lexical_terms_with_behavior_context",
+              "confidence": 0.95,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/evaluate.py",
+              "section": null,
+              "matching_text": "mae, rmse, wape",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/generate_reports.py",
+              "section": null,
+              "matching_text": "mae, validation, test",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/preprocessing.py",
+              "section": null,
+              "matching_text": "train, validation, test",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "src/train.py",
+              "section": null,
+              "matching_text": "train, validation, test, hour",
+              "matching_method": "lexical_context",
+              "confidence": 0.97,
+              "explanation": "Matched error identifiers and source context in repository documentation."
+            },
+            {
+              "file": "reports/final_report.md",
+              "section": "4. Validation Model Comparison",
+              "matching_text": "A chronological train/validation/test split was used.",
+              "matching_method": "tfidf_cosine_similarity",
+              "confidence": 0.127,
+              "explanation": "Unsupervised text similarity identified a candidate documentation passage; review manually."
+            }
+          ],
+          "reasoning": "Relevant documentation evidence found.",
+          "classification_confidence": 0.97,
+          "related_issues": [],
+          "demand_score": 20.0,
+          "score_breakdown": {
+            "recurrence": 0.0,
+            "recency": 0.0,
+            "relevance": 0.0,
+            "gap_confidence": 20.0
+          },
+          "score_factors": {
+            "recurrence": 0.0,
+            "recency": 0.0,
+            "relevance": 0.0,
+            "gap_confidence": 1.0
+          },
+          "scoring_weights": {
+            "recurrence": 0.3,
+            "recency": 0.2,
+            "relevance": 0.3,
+            "gap_confidence": 0.2
+          },
+          "demand_rank": 1,
+          "frequency_rank": 1,
+          "severity_rank": 1,
+          "severity_score": 0.0,
+          "severity_evidence": [],
+          "documentation_improvement_suggestion": "Document the conditions and expected handling for AssertionError at tests/test_model.py.",
+          "demand_evidence_status": "insufficient_github_issue_evidence",
+          "demand_explanation": "Insufficient GitHub issue evidence for developer-demand scoring."
+        }
+      ],
+      "undocumented": [],
+      "uncertain": []
+    }
+  },
+  "issues_fetched": null,
+  "all_fetched_issues": [],
+  "relevant_issues": [],
+  "github_issue_stats": {
+    "owner": "navneetnr",
+    "repository": "Bus-Passenger-Demand-Forecasting",
+    "endpoint": "https://api.github.com/repos/navneetnr/Bus-Passenger-Demand-Forecasting/issues",
+    "total_api_records": 0,
+    "actual_issues_before_deduplication": 0,
+    "actual_issues": 0,
+    "pull_requests_excluded": 0,
+    "duplicates_removed": 0,
+    "pages_fetched": 0,
+    "rate_limit_remaining": null,
+    "status": "not_requested",
+    "reason": "Configured issue limit is zero.",
+    "issues_fetched": null,
+    "relevant_issues": 0,
+    "unrelated_issues_filtered": null
+  },
+  "generated_documentation": [],
+  "warnings": [],
+  "limitations": [
+    "Static patterns are conservative and do not perform type resolution or control-flow analysis.",
+    "Non-Python language parsing uses lexical patterns; absence of a finding is not proof of absence.",
+    "Issue text matching is a heuristic and does not prove developer demand."
+  ],
+  "provenance": {
+    "input": "https://github.com/navneetnr/Bus-Passenger-Demand-Forecasting.git",
+    "repository_url": "https://github.com/navneetnr/Bus-Passenger-Demand-Forecasting",
+    "branch": "main",
+    "commit_sha": "988bd38cde89b4977dcf74e61311636046eacc33",
+    "cache_status": "reused"
+  },
+  "analysis_limits": {
+    "max_files": 10000,
+    "max_file_bytes": 2097152,
+    "max_repository_bytes": 536870912,
+    "timeout_seconds": 120
+  }
+}

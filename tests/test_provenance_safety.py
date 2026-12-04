@@ -213,7 +213,12 @@ def test_pipeline_records_relative_source_locations_and_provenance(tmp_path):
     checkout = {"path": root, "branch": "main", "commit_sha": NEW_SHA, "cache_status": "refreshed"}
     with patch("src.analysis.fetch_repository_metadata", return_value=metadata), patch(
         "src.analysis.prepare_repository", return_value=checkout
-    ), patch("src.analysis.fetch_repository_issues", return_value=[]):
+    ), patch("src.analysis.fetch_repository_issues_with_stats", return_value=([], {
+        "owner": "org", "repository": "repo", "endpoint": "https://api.github.com/repos/org/repo/issues",
+        "status": "ok", "reason": "No issue records.", "total_api_records": 0,
+        "actual_issues": 0, "pull_requests_excluded": 0, "duplicates_removed": 0,
+        "pages_fetched": 1, "rate_limit_remaining": "59",
+    })):
         result = analyze_repository("https://github.com/org/repo.git", data_dir=tmp_path / "cache")
 
     gap = next(g for g in result["gaps"] if g["exception_name"] == "ValueError" and g["type"] == "raised")
@@ -231,3 +236,9 @@ def test_pipeline_records_relative_source_locations_and_provenance(tmp_path):
     assert result["provenance"]["methodology_version"]
     assert result["provenance"]["configuration"]["demand_weights"]["recurrence"] == 0.3
     assert "Z" in result["provenance"]["analyzed_at"]
+    assert result["github_issue_stats"]["status"] == "ok"
+    assert result["github_issue_stats"]["total_api_records"] == 0
+    assert result["github_issue_stats"]["relevant_issues"] == 0
+    assert "no issue records" in result["github_issue_stats"]["reason"].lower()
+    assert result["all_fetched_issues"] == []
+    assert gap["documentation_improvement_suggestion"]

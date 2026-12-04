@@ -10,7 +10,7 @@ from src.analyzer.exception_extractor import aggregate_file_results
 from src.documentation.doc_parser import build_documentation_corpus
 from src.documentation.gap_detector import classify_all_exceptions
 from src.github.api_client import GitHubAPIError, fetch_repository_metadata
-from src.github.issues import fetch_repository_issues, match_issues_to_gap
+from src.github.issues import fetch_repository_issues_with_stats, match_issues_to_gap
 from src.github.repo_clone import collect_python_files, prepare_repository
 from src.github.repository import parse_repository_url
 from src.prioritization.developer_demand import rank_by_demand
@@ -71,21 +71,47 @@ def analyze_repository(url: str, data_dir: Path = Path("data/repositories"),
     tick("Fetching GitHub issues")
     warnings = []
     try:
-        issues = fetch_repository_issues(owner, repo, max_issues=max_issues)
+        issues, issue_stats = fetch_repository_issues_with_stats(owner, repo, max_issues=max_issues)
     except GitHubAPIError as exc:
         logger.warning("Issue analysis unavailable: %s", exc)
         issues = []
+        issue_stats = {"owner": owner, "repository": repo, "endpoint": f"https://api.github.com/repos/{owner}/{repo}/issues",
+                       "status": "error", "reason": str(exc), "total_api_records": None,
+                       "actual_issues": None, "pull_requests_excluded": None, "duplicates_removed": None,
+                       "duplicate_issues": None, "failed_requests": 1, "pages_fetched": None,
+                       "rate_limit_remaining": None}
         warnings.append(f"GitHub issues could not be fetched: {exc}")
     for gap in gaps:
         gap["related_issues"] = match_issues_to_gap(gap, issues)
+        source_locations = gap.get("locations", [])
+        first_location = source_locations[0] if source_locations else {}
+        gap["documentation_improvement_suggestion"] = (
+            f"Document the conditions that lead to {gap.get('exception_name') or 'this error'} and the expected handling. "
+            f"Review source evidence at {first_location.get('file', 'unknown')}:{first_location.get('line', '?')}."
+        )
+    relevant_by_id = {}
+    for gap in gaps:
+        for issue in gap["related_issues"]:
+            relevant_by_id[str(issue.get("id") or issue.get("url") or issue.get("number"))] = issue
+    relevant_issues = list(relevant_by_id.values())
+    issue_stats["relevant_issues"] = len(relevant_issues)
+    issue_stats["unrelated_issues_filtered"] = max(0, len(issues) - len(relevant_issues)) if issue_stats["status"] == "ok" else None
+    issue_stats["issues_fetched"] = len(issues) if issue_stats["status"] == "ok" else None
+    issue_stats["unique_actual_issues"] = len(issues) if issue_stats["status"] == "ok" else None
     potential = [g for g in gaps if g.get("documentation_status") != "documented"]
     demand = rank_by_demand(potential, weights)
+    for gap in demand:
+        gap["demand_evidence_status"] = "supported_by_relevant_issues" if gap.get("related_issues") else "insufficient_github_issue_evidence"
+        gap["demand_explanation"] = ("Developer-demand score uses relevant issue matches." if gap.get("related_issues")
+                                     else "Insufficient GitHub issue evidence for developer-demand scoring.")
     freq = {g.get("exception_name"): g for g in rank_by_frequency(potential)}
     severity = {g.get("exception_name"): g for g in rank_by_severity(potential)}
     for gap in demand:
         name = gap.get("exception_name")
         gap["frequency_rank"] = freq.get(name, {}).get("frequency_rank")
         gap["severity_rank"] = severity.get(name, {}).get("severity_rank")
+        gap["severity_score"] = severity.get(name, {}).get("severity_score", 0)
+        gap["severity_evidence"] = severity.get(name, {}).get("severity_evidence", [])
     tick("Analysis complete")
     all_gaps = sorted(gaps, key=lambda g: (g.get("documentation_status") != "documented", -g.get("occurrences", 0)))
     normalized_url = parsed["normalized_url"]
@@ -106,7 +132,8 @@ def analyze_repository(url: str, data_dir: Path = Path("data/repositories"),
     }
     return {"repository": metadata, "python_files_analyzed": len(file_results),
             "exceptions": exceptions, "gaps": all_gaps, "potential_gaps": demand,
-            "issues_fetched": len(issues), "warnings": warnings,
+            "issues_fetched": issue_stats["issues_fetched"], "all_fetched_issues": issues,
+            "relevant_issues": relevant_issues, "github_issue_stats": issue_stats, "warnings": warnings,
             "provenance": provenance,
             "analysis_limits": {"max_python_files": max_files, "max_source_file_bytes": MAX_SOURCE_BYTES,
                                 "max_repository_size_kb": MAX_REPOSITORY_SIZE_KB,

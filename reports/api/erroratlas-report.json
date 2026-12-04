@@ -1,0 +1,93 @@
+{
+  "repository": {
+    "name": "navneetnr/QuickKart",
+    "url": "https://github.com/navneetnr/QuickKart",
+    "local_path": "data\\repositories\\navneetnr__QuickKart",
+    "languages": [],
+    "file_count": 0,
+    "files_analyzed": 0,
+    "unsupported_file_types": []
+  },
+  "repository_metadata": {
+    "full_name": "navneetnr/QuickKart",
+    "description": null,
+    "stars": 1,
+    "forks": 0,
+    "language": "Dart",
+    "default_branch": "main",
+    "size_kb": 480,
+    "clone_url": "https://github.com/navneetnr/QuickKart.git",
+    "html_url": "https://github.com/navneetnr/QuickKart"
+  },
+  "supported_languages": [],
+  "files_analyzed": [],
+  "unsupported_file_types": [],
+  "unsupported_files": [],
+  "errors": [],
+  "gaps": [],
+  "unsupported_languages": [],
+  "error_count": 0,
+  "error_categories": {},
+  "errors_by_language": {},
+  "errors_by_file": {},
+  "documentation_status_counts": {
+    "documented": 0,
+    "undocumented": 0,
+    "uncertain": 0
+  },
+  "prioritization": {
+    "frequency": [],
+    "severity": [],
+    "developer_demand": [],
+    "by_documentation_status": {
+      "documented": [],
+      "undocumented": [],
+      "uncertain": []
+    }
+  },
+  "issues_fetched": 0,
+  "all_fetched_issues": [],
+  "relevant_issues": [],
+  "github_issue_stats": {
+    "owner": "navneetnr",
+    "repository": "QuickKart",
+    "endpoint": "https://api.github.com/repos/navneetnr/QuickKart/issues",
+    "total_api_records": 0,
+    "actual_issues_before_deduplication": 0,
+    "actual_issues": 0,
+    "pull_requests_excluded": 0,
+    "duplicates_removed": 0,
+    "pages_fetched": 1,
+    "rate_limit_remaining": "49",
+    "status": "ok",
+    "reason": "GitHub returned no issue or pull-request records; the repository may have no issues.",
+    "unique_actual_issues": 0,
+    "total_fetched_records": 0,
+    "duplicate_issues": 0,
+    "failed_requests": 0,
+    "records_returned_on_last_page": 0,
+    "issues_fetched": 0,
+    "relevant_issues": 0,
+    "unrelated_issues_filtered": 0
+  },
+  "generated_documentation": [],
+  "warnings": [],
+  "limitations": [
+    "Static patterns are conservative and do not perform type resolution or control-flow analysis.",
+    "Non-Python language parsing uses lexical patterns; absence of a finding is not proof of absence.",
+    "Issue text matching is a heuristic and does not prove developer demand."
+  ],
+  "provenance": {
+    "input": "https://github.com/navneetnr/QuickKart",
+    "repository_url": "https://github.com/navneetnr/QuickKart",
+    "branch": "main",
+    "commit_sha": "2cb2e2d9f18e4bb9486069fe776e4e2abfa76476",
+    "cache_status": "reused"
+  },
+  "analysis_limits": {
+    "max_repository_bytes": 536870912,
+    "max_file_bytes": 2097152,
+    "max_files": 10000,
+    "timeout_seconds": 120
+  }
+}

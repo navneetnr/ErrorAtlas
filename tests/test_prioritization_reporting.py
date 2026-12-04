@@ -34,3 +34,26 @@ def test_exports_include_gaps_and_explanation():
     markdown = to_markdown_report(result)
     assert "Review candidate." in markdown
     assert "src/a.py:4" in markdown
+
+
+def test_markdown_report_supports_universal_analysis_schema():
+    result = {
+        "repository": {"name": "navneetnr/Bus-Passenger-Demand-Forecasting", "files_analyzed": 10},
+        "files_analyzed": [f"src/module_{i}.py" for i in range(10)],
+        "error_count": 2,
+        "errors": [
+            {"exception_name": "ValueError", "documentation_status": "documented", "locations": []},
+            {"exception_name": "AssertionError", "documentation_status": "documented", "locations": []},
+        ],
+        "issues_fetched": None,
+    }
+
+    markdown = to_markdown_report(result)
+
+    assert "# ErrorAtlas analysis: navneetnr/Bus-Passenger-Demand-Forecasting" in markdown
+    assert "- Source files analyzed: 10" in markdown
+    assert "- Error findings: 2" in markdown
+    assert "- Potential documentation gaps: 0" in markdown
+    assert "- Actual GitHub issues: unavailable" in markdown
+    assert "### ValueError" in markdown
+    assert "### AssertionError" in markdown
